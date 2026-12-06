@@ -28,6 +28,14 @@
 >
 > **2026-11-01:** gerbang 1 lolos sesudah pemeriksaan ganda; register diisi angka *ladder* dan diperiksa ulang (gerbang 2
 > menunggu b_max dan keputusan saran tinjauan); cek gerbang 3 tanpa klaster lolos (24.19).
+>
+> **2026-11-01 s.d. 2026-11-03:** gerbang 4 dan 5 lolos; gerbang 6 dan S-L5 dilewati sebagai deviasi D16 dan D17,
+> gerbang 7 sebagai D18 (24.23–24.24). Kampanye sesi S1: 101 *run*, semuanya lolos DQ pada percobaan pertama (24.24).
+> Semua sumber daya AWS berbayar dihapus, data terbit tersamar di `experiment-results-topik-a/`, dan analisis
+> konfirmatori dijalankan persis seperti dibekukan (24.25).
+>
+> **2026-11-10:** topik dan judul disetujui pembimbing sesudah data (S-L5); koreksi istilah dan persiapan rilis v2.0.0
+> (24.26).
 
 ## 24.0 Status syarat mulai *ladder* yang dikerjakan di sini
 

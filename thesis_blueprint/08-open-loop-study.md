@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 08: Open-Loop Load-Generator Study
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > New part, written 2026-10-06. Covers everything from the open-loop pilot request (2026-10-05) to the 180-run
 > open-loop campaign (rep blocks 1–2 finished 2026-10-07; pre-registered gate FAIL; continued as a documented
@@ -591,6 +597,10 @@ Seconds over SLO per cell (rep 1 / rep 2; bold = G6 fail):
   magnitude (§8.7, indicative); the request-rate metric-blindness failure mode and why the v2 services shed load.
 - **New candidate finding for BAB 4/5:** pod-exported request-rate metrics fail exactly when needed under overload
   unless the service sheds load (or the metric is measured upstream).
+- **Done (2026-10-09):** BAB 3 now presents these items — the generator rationale, admission control with the cap
+  rule, the pre-login, the ConfigMap overlay, the open-loop outcomes and the gate with its deviation — as tracked
+  changes in `Thesis-1.1.docx`; the disclosures above and the results go into BAB 4–5 as planned in
+  Part 13.
 
 ## 8.15 Operations quick reference
 

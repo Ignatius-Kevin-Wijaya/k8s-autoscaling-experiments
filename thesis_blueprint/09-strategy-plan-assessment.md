@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 09: Stand-Out Strategy, Timeline Plan and Final Assessment (§9–§11)
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > Sections moved verbatim from the single-file blueprint on 2026-10-06; original section numbers (§N) and finding numbers (#N) are kept so every cross-reference still resolves. Later additions are marked with their date.
 
@@ -21,6 +27,12 @@ This narrative is more nuanced and academically stronger than simply "KEDA beats
 4. **BAB 4:** Results quantify when metric type and engine architecture contribute — and show the conditions where neither does
 5. **BAB 5:** Practitioners need not switch metric or engine for CPU-bound or gradually varying load; request rate (and KEDA) pay off under spiky load on wait-dominant services; fast oscillation on a wait-dominant service is a limitation none of the tested configurations solves
 
+> **Open-loop update (2026-10-09):** the narrative and the BAB 5 line above rest on the closed-loop background data.
+> On the thesis dataset (findings #24–#28) the picture is: under spike load request rate beats CPU on **both**
+> services (H2 vs H3), the engine (H3 vs K1) makes no detectable difference anywhere, oscillating load defeats every
+> autoscaler on **both** services, CPU-based scaling repeats worse, and autoscaling saves reserved capacity rather than
+> CPU. A proposed reading per research question and hypothesis is in Part 13 §13.7.
+
 The H3 config is what makes this narrative possible. Without it, you can only say "KEDA is better." With it, you can say "here's exactly WHY and WHICH FACTOR contributes HOW MUCH."
 
 ### Strategy 2: Cost-Performance Pareto Analysis
@@ -41,6 +53,12 @@ Draw the **Pareto frontier**: configurations where no other config is both cheap
 - Auth-service: every autoscaler is within ~3% of B2 on **all three** patterns except K1 oscillating (+9.2%) (gradual 1132–1164 ms, spike 1462–1496, oscillating 1160–1260), so the Pareto plot is a tight cluster per pattern with K1 oscillating as the one outlier — CPU-based HPA is fully competitive on the CPU-bound control, as predicted. The earlier contamination caveat no longer applies: after the ramping-vus migration every auth run is 0.00% error (finding #16)
 - Product-service can be shown separately as an exploratory contrast where downstream DB saturation can distort or even reverse apparent app-tier autoscaling gains
 
+> **Open-loop update (2026-10-09):** the bullets above are closed-loop. For the thesis dataset the Pareto view is
+> Part 12 A5: O5 (Ready replica-seconds, and CPU core-seconds) against O1 seconds over SLO, cell medians, with the
+> non-dominated configurations per service × pattern in Part 08 §8.16 and Part 13 §13.6.9
+> (working figures `analysis/part12/figures/a5_pareto_*.png`). The product-service data predate the connection-reuse
+> fix (Part 01 #11 note).
+
 This is academically impressive (multi-objective optimization vocabulary) and practically useful (a decision-maker can pick their cost-performance preference).
 
 ### Strategy 3: Annotated Scaling Timeline Visualization
@@ -58,6 +76,11 @@ The visual story must match the post-fix evidence (time-to-scale is not yet extr
 - **Shipping spike:** p95 ranks K1 941 ± 10 < H3 987 ± 64 < H2 993 ± 109 < H1 1101 ± 177 ms against B2 917 ms; the replica panels should show whether K1's lower variance comes from earlier or steadier scale-up.
 - **Shipping oscillating:** replica count runs out of phase with the load — the four autoscalers average 1.9–2.8 replicas during peaks but 3.6–4.2 during troughs — and p95 stays at 2656–3096 ms against a 916 ms floor.
 - **Auth oscillating (contrast):** the autoscalers already sit at 2–4 replicas at base load and stay at or near 5 replicas through the troughs, so p95 stays within ~3% of B2 for H1–H3 and +9.2% for K1 (finding #14 validation note).
+
+> **Open-loop update (2026-10-09):** the bullets above quote closed-loop numbers. For the thesis dataset the
+> mechanism figures are Part 12 A6 (`analysis/part12/figures/a6_*.png`: the anti-phase auth oscillating H2 run, the two
+> other G6 cells, and a request-rate contrast), with time to scale now extracted (O4) — see
+> Part 13 §13.6.6 and §13.6.10.
 
 An examiner sees this ONE chart and immediately understands the entire thesis. It's the most compelling evidence you can produce.
 
@@ -79,7 +102,9 @@ Produce a summary table that no other S1 thesis has:
 > **Note (2026-10-09):** this table is the closed-loop background dataset. For the thesis dataset (the open-loop
 > campaign) rebuild it from the Part 12 analyses with the **metric effect as H3 vs H2**, which share the
 > scaling-behavior block; H3 vs H1 also changes the CPU target (80%) and the behavior (Part 12 §12.4 A2, Part 11
-> §11.10).
+> §11.10). *(Added later on 2026-10-09:)* the inputs — medians of H2, H3 and K1 per service × pattern × outcome, with
+> A12 and Holm-corrected p — are in Part 13 §13.6.4. On the open-loop data the metric is
+> significant in 3 of its 12 tests (all under spike load) and the engine in none of 12.
 
 **Interpretation — the decomposition is now mostly null, and that IS the result:**
 - **Four of six rows are within ±2.5% on the metric axis.** Once every pod actually receives traffic, metric choice stops mattering. The old table's headline −48.7% on shipping gradual does not survive: H1 and H3 now differ by 3 ms.
@@ -183,6 +208,10 @@ All 180 runs have been executed and stored in `experiment-results/`. Campaign hi
 >
 > **Update (2026-10-09):** the open-loop campaign is the thesis dataset (Part 12) and is complete; BAB 3 is rewritten
 > around the open-loop method, and BAB 4–5 wait for the Part 12 analyses.
+>
+> **Update (2026-10-09, evening):** the Part 12 analyses are done (findings #24–#28) and BAB 1–3 have been rewritten
+> around the open-loop method as tracked changes in `Thesis-1.1.docx` (the draft itself is now
+> `Thesis.docx`). BAB 4–5 are next, planned from Part 13.
 
 **Key advantages of the extended timeline:**
 1. **2 full weeks for prometheus-adapter** (Week 8-9) — the highest-risk component gets dedicated time
@@ -207,7 +236,7 @@ All 180 runs have been executed and stored in `experiment-results/`. Campaign hi
 
 3. **The workload-fit finding is genuine and practical.** The experiment will empirically show when CPU-based HPA is sufficient, when request-rate scaling is needed, and how much of the improvement comes from the metric versus the engine. The factorial design still reveals WHETHER the fix is the metric (H3 vs H1) or the engine (K1 vs H3) — a nuanced finding that no other S1 thesis provides.
 
-4. **The decomposition table is a unique deliverable — and its null rows are the finding.** The post-fix data quantifies exactly when each factor matters: four of six conditions are within ±2.5% on the metric axis (it does not matter), while shipping spike shows metric −10.4%, engine −4.7%, combined −14.5%. "Metric and engine choice are irrelevant unless autoscaling is stressed (here: spike load on the wait-dominant service)" is a directly actionable rule for practitioners, and a more defensible claim than a single headline percentage; the service-time explanation for the oscillating failure still needs verification (finding #14 validation note).
+4. **The decomposition table is a unique deliverable — and its null rows are the finding.** The post-fix data quantifies exactly when each factor matters: four of six conditions are within ±2.5% on the metric axis (it does not matter), while shipping spike shows metric −10.4%, engine −4.7%, combined −14.5%. "Metric and engine choice are irrelevant unless autoscaling is stressed (here: spike load on the wait-dominant service)" is a directly actionable rule for practitioners, and a more defensible claim than a single headline percentage; the service-time explanation for the oscillating failure still needs verification (finding #14 validation note). *(2026-10-09: those are closed-loop values; on the thesis dataset the metric effect shows under spike load on both services and the engine effect nowhere — findings #24–#25, Part 13 §13.7.)*
 
 5. **Multi-dimensional analysis.** Combining performance, efficiency, and cost into a Pareto analysis with Pareto frontiers and dollar-cost equivalents elevates this above descriptive empiricism.
 

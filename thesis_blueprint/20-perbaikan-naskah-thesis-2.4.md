@@ -1,5 +1,10 @@
 # Thesis Blueprint — Part 20: Daftar perbaikan naskah untuk Thesis-2.4
 
+> **Bagian riwayat (penanda ditambahkan 2026-12-06).** Bagian ini dari masa K1, ketika studi HPA vs KEDA di AKS masih
+> menjadi dataset tesis; kini K1 adalah studi pendahuluan. Eksperimen konfirmatori tesis adalah topik A: desain di
+> [Part 23](23-topik-a-shedding-sinyal-v0.md), sedangkan catatan gerbang, *campaign*, dan analisis di
+> [Part 24](24-catatan-gerbang-topik-a.md). Tinjauan Part 13 dan 15 yang disebut di sini tidak diterbitkan.
+
 > Dibuat 2026-10-18. Satu tempat untuk perbaikan **teks** yang akan masuk ke Thesis-2.4, dibangun di atas
 > `Thesis-2.3-bersih.docx` (salinan yang akan dikirim). Bagian ini hanya mencatat; belum ada yang diterapkan ke naskah.
 > Lokasi merujuk ke subbab, tabel, atau paragraf Thesis-2.3. Berkas ini di-*commit* 2026-10-19 atas permintaan pemilik, setelah
@@ -10,8 +15,8 @@
 >   oleh sesi utama terhadap naskah, data, dan repositori pada 2026-10-16 (hanya butir yang terbukti benar dicatat);
 > - **[M]** temuan resolusi *metrics-server* per platform, dicek di dokumentasi resmi 2026-10-18 (Part 19 §19.3.9);
 > - **[R]** temuan tinjauan *red team* atas Thesis-1.7 dan Thesis-2.2 yang masih terbuka (status di
->   [13-review-redteam-thesis-1.7.md](13-review-redteam-thesis-1.7.md) dan
->   [15-review-redteam-thesis-2.2.md](15-review-redteam-thesis-2.2.md)); tidak diulang satu per satu di sini.
+>   `13-review-redteam-thesis-1.7.md` dan
+>   `15-review-redteam-thesis-2.2.md`); tidak diulang satu per satu di sini.
 >
 > **Catatan:** perbaikan yang bergantung pada keputusan Eksperimen 2 (Part 17 atau Part 19), judul, atau rumusan masalah
 > tidak dicatat di sini; itu ditentukan setelah keputusan pembimbing.

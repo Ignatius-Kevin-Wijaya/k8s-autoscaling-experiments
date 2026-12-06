@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 11: Provenance, Validity and Defense Q&A
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > New part, written 2026-10-06. Purpose: answer the questions a supervisor or examiner asks about the experiment —
 > *where does this value come from, why this value, is it valid, and how do we know the results are real?* Every value
@@ -44,7 +50,7 @@ applied unequally. §11.5 lists every judgment call with its alternatives.
 
 | Setting | Value | Src | Reason and evidence |
 |---|---|---|---|
-| Cluster | AKS, 3× Standard_D4as_v5, Kubernetes 1.33.7 | J | Enough headroom that pods never wait for a node: 57% of requested CPU still free with the tested service at 5 replicas (Part 05). |
+| Cluster | AKS, 3× Standard_D4as_v5, Kubernetes 1.33.7 | J | Enough headroom that pods never wait for a node: with the tested service at 5 replicas, ≈52% of requested CPU still free in the open-loop campaign (k6 Job requesting 1000m), 57% in the closed-loop campaign (k6 at 500m) — estimates from the budget in Part 05 (corrected 2026-10-09). |
 | Images | Same `:latest` images for every run (`imagePullPolicy: Always`); open-loop code delivered by a ConfigMap overlay | J | ACR Tasks unavailable in Indonesia Central; identical images avoid dependency drift. Code inside the running pods verified file by file against git before the campaign (Part 08 §8.13). |
 
 ### C. Pods
@@ -261,6 +267,7 @@ The data in the release is identical to the dataset tag `openloop-dataset-v1`; o
 and these notes changed in between.
 
 **Still to do:** a "research data and reproducibility" section in BAB 3 or an appendix that cites the version DOI.
+*(Done 2026-10-09: drafted as BAB 3.3.7 in the tracked draft, citing the version DOI as Wijaya (2026).)*
 
 ## 11.8 Ready answers to common questions
 

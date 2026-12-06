@@ -1,5 +1,11 @@
 # Tinjauan *red team* independen: Kampanye 2 (Part 19 v0.8.2) dan hasil gerbang 3 di kind
 
+> **Bagian riwayat (penanda ditambahkan 2026-12-06).** Bagian ini milik K2 (Kampanye 2), desain yang diuji di kind
+> tetapi tidak pernah dijalankan di *cloud*, lalu digantikan topik A. Eksperimen konfirmatori tesis adalah topik A:
+> desain di [Part 23](23-topik-a-shedding-sinyal-v0.md), sedangkan catatan gerbang, *campaign*, dan analisis di
+> [Part 24](24-catatan-gerbang-topik-a.md). Part 14, 17, 22, dan beberapa tinjauan yang disebut di sini tidak
+> diterbitkan.
+
 > **Status: tinjauan independen atas permintaan pemilik 2026-10-22, bukan gerbang 6.** Gerbang 6 tetap dijalankan atas
 > rencana yang sudah dibekukan bersama data pilot (Part 19 §19.1; Part 21 §21.0). Ditulis 2026-10-22.
 >

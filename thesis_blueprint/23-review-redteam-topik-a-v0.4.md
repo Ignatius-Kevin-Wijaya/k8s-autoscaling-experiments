@@ -628,7 +628,7 @@ Yang belum ada di daftar §23.13:
 - Part 23 §23.15 dan §23.16;
 - Part 16 bagian "*Literature check of topics A and B (2026-10-26)*" dan ide #2.
 
-Tinjauan K2 ([19-review-redteam-k2-v0.8.3-desain.md](19-review-redteam-k2-v0.8.3-desain.md)) tidak dibaca ulang, karena
+Tinjauan K2 (`19-review-redteam-k2-v0.8.3-desain.md` (tidak diterbitkan)) tidak dibaca ulang, karena
 tidak menilai topik A.
 
 Status: **baru** (tidak ada di bahan lama); **mengulang** (sudah disebut, belum ditutup atau ditutup sebagian);

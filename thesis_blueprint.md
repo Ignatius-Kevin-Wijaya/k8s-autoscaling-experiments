@@ -1,39 +1,103 @@
-# Definitive Thesis Blueprint: HPA vs KEDA Comparative Study
+# Thesis research log (blueprint): index
 
-> **Index and executive summary — restructured 2026-10-06.** The full blueprint now lives in
-> [`thesis_blueprint/`](thesis_blueprint/). Every section of the former single-file blueprint (2,235 lines) was moved
-> there **verbatim**, with its original section numbers (§1–§12) and finding numbers (#1–#16) unchanged so all
-> cross-references still resolve; later additions are dated. The single-file version remains in git history (last at
-> commit `56bcf8c`). Numbers in this summary are copied from the parts, which give their sources.
+> **Index, updated 2026-12-06.** This log records three experiment designs. **Topik A** (Parts 23–24) is the confirmatory
+> experiment of the thesis. **K1** (Parts 01–12 and 20), the HPA vs KEDA study on AKS, was the thesis dataset until
+> October 2026 and is now its preliminary study. **K2** (Parts 19 and 21) was designed and checked in kind but never run
+> on a cloud. Every part keeps its dated history; the K1 and K2 parts open with a marker that says so. Until 2026-10-06
+> the blueprint was one file (last at commit `56bcf8c`).
+
+---
+
+## Where things stand (2026-12-06)
+
+- **Thesis.** Topic and title were approved by the supervisor on 2026-11-10, after the data: *Analisis Pengaruh Load
+  Shedding dan Jenis Sinyal Penskalaan terhadap Responsivitas Horizontal Pod Autoscaler saat Beban Lonjakan pada Layanan
+  Microservices di Kubernetes*. The title of the proposal (Part 04) belonged to K1. The thesis drafts are not kept in
+  this repository.
+- **Topik A design.** Frozen as Part 23 v0.7 with the git tag `topik-a-prereg-v0.7` on 2026-11-01. Gates 1–5 passed on
+  2026-11-01. Gate 6 and the supervisor's approval in principle (S-L5) were skipped as deviations D16 and D17, gate 7 as
+  D18 (Part 24 §24.23–§24.24).
+- **Campaign S1.** Amazon EKS 1.35 in ap-south-1, 2026-11-01 15:08 → 2026-11-03 00:20 UTC: 101 runs in 10 full blocks
+  and 9 H3′ blocks, all passing the data-quality rules on the first attempt (Part 24 §24.24). Every billed AWS resource
+  was deleted afterwards (§24.25.8).
+- **Confirmatory analysis.** Run on 2026-11-03 exactly as frozen (Part 24 §24.25):
+  - H1 *didukung*;
+  - H5 *tidak terbukti*;
+  - H2 *didukung (bermakna)*;
+  - H3′ *tidak dapat disimpulkan*;
+  - H4a *didukung (bermakna)*, but its validity condition S13 was not met (saturation ratio 1.098–1.118 ≥ 1).
+- **Data.** The masked data, the analysis outputs and the numbers behind the thesis are in
+  [`experiment-results-topik-a/`](experiment-results-topik-a/README.md). The dated deviations, with their numbers in the
+  thesis, are in [`DEVIASI.md`](experiment-results-topik-a/DEVIASI.md).
+- **After the data.** On 2026-11-28 the supervisor asked to drop the descriptive RQ3 of the pre-registration as a
+  research question. RQ4 became RQ3 in the thesis, and no test changed (deviation 17 in `DEVIASI.md`).
+- **Releases.** K1 is archived on Zenodo as v1.1.0 (DOI 10.5281/zenodo.23304398), which the thesis cites for K1. Topik
+  A is to be released as v2.0.0 under the same concept DOI 10.5281/zenodo.23263354 (Part 24 §24.26).
 
 ---
 
 ## Document map
 
-| Part | File | Contents | Former section |
-|---|---|---|---|
-| 01 | [01-direction-and-findings.md](thesis_blueprint/01-direction-and-findings.md) | Thesis evolution, strengths/risks, must-fix table, what is validated on AKS, **confirmed findings #1–#28**, what it means for the thesis, dataset status | §1 |
-| 02 | [02-timeline.md](thesis_blueprint/02-timeline.md) | Full chronological timeline, 2026-04-07 → 2026-10-09 | §1 (timeline) |
-| 03 | [03-calibration-deep-dive.md](thesis_blueprint/03-calibration-deep-dive.md) | Closed-loop shipping calibration: why `ramping-vus`, PEAK_VUS = 80, CPU not purely wait-dominant, threshold 5 → 15, pre-flight bug fixes, measured B1/B2 gates | §1 (deep dive) |
-| 04 | [04-title-and-scope.md](thesis_blueprint/04-title-and-scope.md) | Approved title and its rationale; scope, assumptions, boundaries | §2–§3 |
-| 05 | [05-architecture-and-tooling.md](thesis_blueprint/05-architecture-and-tooling.md) | AKS sizing (3× D4as_v5), pod inventory, resource budget, cost; platform decisions (in-cluster PostgreSQL, ACR, in-cluster k6, Prometheus/Grafana) | §4–§5 |
-| 06 | [06-methodology-and-kpis.md](thesis_blueprint/06-methodology-and-kpis.md) | Factorial design, the 6 configurations with YAML, load patterns, protocol, run count; KPIs (closed- and open-loop definitions) | §6–§7 |
-| 07 | [07-risks.md](thesis_blueprint/07-risks.md) | Risks 1–12 with mitigations; operational lessons | §8 |
-| 08 | [08-open-loop-study.md](thesis_blueprint/08-open-loop-study.md) | **Open-loop study:** motivation, pre-set criteria, tooling, calibration, pilot results and verdict, user decisions, v2 fixes, robustness gate (rules v1 and v2), v2 calibration, smoke result, campaign (gate FAIL, documented deviation, 180/180 complete), campaign results (§8.16), thesis structure ("Replace"), thesis implications | new |
-| 09 | [09-strategy-plan-assessment.md](thesis_blueprint/09-strategy-plan-assessment.md) | Stand-out strategy (narrative, Pareto, timeline figure, decomposition table), project plan and status, final assessment | §9–§11 |
-| 10 | [10-chapter-outline.md](thesis_blueprint/10-chapter-outline.md) | BAB 1–5 writing guide (Struktur Perancangan Jaringan) | §12 |
-| 11 | [11-provenance-and-validity.md](thesis_blueprint/11-provenance-and-validity.md) | **Defense guide:** where every setting comes from (default / measured / fairness / judgment / pre-registered), validity by type, fairness controls, judgment calls, known weak spots and their handling, evidence that the results are real, ready answers, sources to cite, whether the comparisons are fair (§11.10) | new |
-| 12 | [12-deviation-and-analysis-plan.md](thesis_blueprint/12-deviation-and-analysis-plan.md) | **Deviation after the gate FAIL and the pre-registered analysis plan** for the full open-loop dataset: reasons, unchanged settings, data-quality rules, outcomes O1–O5, analyses A1–A6 (plus an exploratory session check), reporting rules, execution of reps 3–5 | new |
-| 13 | [13-bab4-bab5-brief.md](thesis_blueprint/13-bab4-bab5-brief.md) | **BAB 4–5 writing brief (handoff, 2026-10-09):** writing rules, what BAB 1–3 promise, template and proposed outline, method recap, every result table (copied from `report.md`), a proposed reading per research question and hypothesis, limitations, recommendation and *saran* inputs, Word production notes, open decisions, file index | new |
-| 14 | [14-kampanye-2-design.md](thesis_blueprint/14-kampanye-2-design.md) | **Kampanye 2 design, draft v0 (2026-10-11), and the gate record:** experiment protocol and gate status (all open), research questions and hypotheses with decision rules, the decomposition chain of 7 configurations, services, load, SPEC elasticity outcomes, blocked analysis plan, environment (GKE), run procedure and data-quality rules, parameter register, construct sheet, change log from Kampanye 1, what it fixes, optional modules, cost, timeline, decisions | new |
-| 17 | [17-kampanye-2-ringan-v0.md](thesis_blueprint/17-kampanye-2-ringan-v0.md) | **Kampanye 2-ringan, draft v0 (2026-10-12), with its own gate record:** K1-like campaign on AKS with the shipping service redesigned to be wait-limited, matched triggers plus an uncalibrated practice CPU target, arrivals-based request rate, default behaviour, spike and gradual only; hypotheses, manipulation checks, parameter register with B/BB/DEC checklist (86 items after the 2026-10-14 pre-mortem: 49 based, 21 BB, 16 DEC), sensitivity module SENS-f and the pilot rule for SENS-K, construct sheet, cost (corrected 2026-10-13), decisions D-R1–D-R21, open ambiguities, pre-mortem §17.22 (2026-10-14: rejection cost vs H1, one-pod overload, MC4–MC5, DQ8, login order, maxReplicas rule); root-cause analysis of Kampanye 1 §17.23 (2026-10-16: three layers, causal variables S/P/A/K/O, one-variable-per-core-contrast rule, residual risks of v0, questions AK-1–AK-3); kind-session prompt [17-prompt-sesi-kind.md](thesis_blueprint/17-prompt-sesi-kind.md) | new |
-| 21 | [21-catatan-gerbang-k2.md](thesis_blueprint/21-catatan-gerbang-k2.md) | **Gate record of Kampanye 2 (Part 19 design) and the gate-3 log in kind (2026-10-21/22):** status of the seven gates and of the gate-3 criteria C1–C8; kind environment and installed tools; pinned versions with their basis; repository map and how to run; results of kind checks 1–6; facts found in kind and in the docs (F1–F26) and where they changed Part 19; indicative ladder numbers (not decision numbers); DQ1–DQ7 and their negative tests; the BAB 4 draft from kind data; GKE scripts (dry run) | new |
+### Topik A: the confirmatory experiment of the thesis
+
+| Part | File | Contents |
+|---|---|---|
+| 23 | [23-topik-a-shedding-sinyal-v0.md](thesis_blueprint/23-topik-a-shedding-sinyal-v0.md) | **Topik A design, frozen at v0.7.** Written 2026-10-26, frozen 2026-11-01 (git tag `topik-a-prereg-v0.7`). Research questions and hypotheses with decision rules (§23.4–§23.6), configurations and fixed settings (§23.5), blocks, outcomes and analysis, parameter register, validity conditions S1–S15, change log. The move from GKE to Amazon EKS is a dated deviation (§23.1.2) |
+| 23 | [23-review-redteam-topik-a-v0.1.md](thesis_blueprint/23-review-redteam-topik-a-v0.1.md) | Independent review of design v0.1 and comparison with K2 (2026-10-26; not gate 6) |
+| 23 | [23-review-redteam-topik-a-v0.4.md](thesis_blueprint/23-review-redteam-topik-a-v0.4.md) | Independent review of design v0.4 (2026-10-26; not gate 6) |
+| 23 | [23-review-redteam-topik-a-pasca-ladder.md](thesis_blueprint/23-review-redteam-topik-a-pasca-ladder.md) | Independent review of the hypotheses after the EKS ladder (2026-10-31; deviation D11) |
+| 24 | [24-catatan-gerbang-topik-a.md](thesis_blueprint/24-catatan-gerbang-topik-a.md) | **Gate record and run log** (2026-10-27 → 2026-11-10). Ladder start conditions S-L1–S-L6, kind checks, EKS ladder days (§24.14, §24.16), pilot P1 (§24.21), gates 1–7 and deviations D1–D18, campaign S1 (§24.24), confirmatory analysis (§24.25), release preparation (§24.26). The thesis cites it by this file name |
+
+### K2 (Kampanye 2): designed and checked in kind, never run on a cloud
+
+| Part | File | Contents |
+|---|---|---|
+| 19 | [19-k1-diperbaiki-v0.md](thesis_blueprint/19-k1-diperbaiki-v0.md) | **K2 design "K1 diperbaiki", v0.1–v0.8.3** (2026-10-18 → 10-23). A re-run of K1 with as few changes as possible, on GKE: research questions and hypotheses, configurations, parameter register, construct sheet, gate plan. Never frozen; topik A replaced it |
+| 19 | [19-review-redteam-k1-diperbaiki-v0.5.md](thesis_blueprint/19-review-redteam-k1-diperbaiki-v0.5.md) | Review of design v0.5 (2026-10-19; not gate 6) |
+| 19 | [19-review-redteam-k1-diperbaiki-v0.6.1.md](thesis_blueprint/19-review-redteam-k1-diperbaiki-v0.6.1.md) | Independent review of design v0.6.1 (2026-10-19) |
+| 19 | [19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md](thesis_blueprint/19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md) | Independent review of design v0.8.2 and of the gate-3 results in kind (2026-10-22; not gate 6) |
+| 21 | [21-catatan-gerbang-k2.md](thesis_blueprint/21-catatan-gerbang-k2.md) | **Gate record of Kampanye 2 (Part 19 design) and the gate-3 log in kind (2026-10-21/22):** status of the seven gates and of the gate-3 criteria C1–C8; kind environment and installed tools; pinned versions with their basis; repository map and how to run; results of kind checks 1–6; facts found in kind and in the docs (F1–F26) and where they changed Part 19; indicative ladder numbers (not decision numbers); DQ1–DQ7 and their negative tests; the BAB 4 draft from kind data; GKE scripts (dry run); v0.8.3 fixes and kind verification (§21.12, F27–F31); re-check of every kind number the GKE ladder relies on, with dated corrections (§21.13, 2026-10-23) |
+
+### K1: the preliminary study (the thesis dataset until October 2026)
+
+| Part | File | Contents |
+|---|---|---|
+| 01 | [01-direction-and-findings.md](thesis_blueprint/01-direction-and-findings.md) | Thesis evolution, strengths/risks, must-fix table, what is validated on AKS, **confirmed findings #1–#28**, what it means for the thesis, dataset status |
+| 02 | [02-timeline.md](thesis_blueprint/02-timeline.md) | Full chronological timeline, 2026-04-07 → 2026-10-09 |
+| 03 | [03-calibration-deep-dive.md](thesis_blueprint/03-calibration-deep-dive.md) | Closed-loop shipping calibration: why `ramping-vus`, PEAK_VUS = 80, CPU not purely wait-dominant, threshold 5 → 15, pre-flight bug fixes, measured B1/B2 gates |
+| 04 | [04-title-and-scope.md](thesis_blueprint/04-title-and-scope.md) | Approved title and its rationale; scope, assumptions, boundaries |
+| 05 | [05-architecture-and-tooling.md](thesis_blueprint/05-architecture-and-tooling.md) | AKS sizing (3× D4as_v5), pod inventory, resource budget, cost; platform decisions (in-cluster PostgreSQL, ACR, in-cluster k6, Prometheus/Grafana) |
+| 06 | [06-methodology-and-kpis.md](thesis_blueprint/06-methodology-and-kpis.md) | Factorial design, the 6 configurations with YAML, load patterns, protocol, run count; KPIs (closed- and open-loop definitions) |
+| 07 | [07-risks.md](thesis_blueprint/07-risks.md) | Risks 1–12 with mitigations; operational lessons |
+| 08 | [08-open-loop-study.md](thesis_blueprint/08-open-loop-study.md) | **Open-loop study:** motivation, pre-set criteria, tooling, calibration, pilot results and verdict, user decisions, v2 fixes, robustness gate (rules v1 and v2), v2 calibration, smoke result, campaign (gate FAIL, documented deviation, 180/180 complete), campaign results (§8.16), thesis structure ("Replace"), thesis implications |
+| 09 | [09-strategy-plan-assessment.md](thesis_blueprint/09-strategy-plan-assessment.md) | Stand-out strategy (narrative, Pareto, timeline figure, decomposition table), project plan and status, final assessment |
+| 10 | [10-chapter-outline.md](thesis_blueprint/10-chapter-outline.md) | BAB 1–5 writing guide (Struktur Perancangan Jaringan) |
+| 11 | [11-provenance-and-validity.md](thesis_blueprint/11-provenance-and-validity.md) | **Defense guide:** where every setting comes from (default / measured / fairness / judgment / pre-registered), validity by type, fairness controls, judgment calls, known weak spots and their handling, evidence that the results are real, ready answers, sources to cite, whether the comparisons are fair (§11.10) |
+| 12 | [12-deviation-and-analysis-plan.md](thesis_blueprint/12-deviation-and-analysis-plan.md) | **Deviation after the gate FAIL and the pre-registered analysis plan** for the full open-loop dataset: reasons, unchanged settings, data-quality rules, outcomes O1–O5, analyses A1–A6 (plus an exploratory session check), reporting rules, execution of reps 3–5 |
+| 20 | [20-perbaikan-naskah-thesis-2.4.md](thesis_blueprint/20-perbaikan-naskah-thesis-2.4.md) | **Text fixes for thesis draft 2.4** (2026-10-18): the fix list T1–T26, M1–M8 and B1–B5 for the K1 thesis text |
+
+### Not published
+
+Some parts are kept out of this public repository. Other parts mention them only as plain text:
+- Part 13: the K1 BAB 4–5 writing brief, and a review of draft 1.7;
+- Parts 14 and 17: earlier K2 designs, a kind-session prompt and their reviews;
+- Part 15: two reviews;
+- Part 16: topic research;
+- Part 22: the K2 ladder plan on GKE;
+- Part 25: the bibliography audit of topik A;
+- two reviews: `19-review-redteam-k2-v0.8.3-desain.md` and `24-review-redteam-hasil-kampanye-s1.md`.
 
 ---
 
-## Thesis at a glance
+## K1 (preliminary study): index as of 2026-10-09
 
-- **Title (approved by Pak Cahya):** *"Analisis Pengaruh Jenis Metrik Penskalaan dan Mekanisme Autoscaler (HPA vs KEDA)
+> Kept as written on 2026-10-09, when K1 was the thesis dataset. Three changes were made on 2026-12-06: links to unpublished
+> parts became plain text, the supervisor is no longer named, and the old document map was replaced by the one above.
+> "The thesis" below means K1.
+
+### Thesis at a glance
+
+- **Title (approved by the supervisor):** *"Analisis Pengaruh Jenis Metrik Penskalaan dan Mekanisme Autoscaler (HPA vs KEDA)
   terhadap Responsivitas dan Efisiensi Resource Aplikasi Microservices pada Kubernetes"* (Part 04).
 - **Design:** controlled factorial experiment — 6 configurations × 3 load patterns × 5 repetitions × 2 services =
   **180 runs**. B1 = fixed 1 replica, B2 = fixed 5; H1 = HPA with Kubernetes defaults — CPU 80% and default behaviour
@@ -59,7 +123,7 @@
 
 ---
 
-## Current status (2026-10-09, 18:40 UTC)
+### Current status (2026-10-09, 18:40 UTC)
 
 | Track | Status |
 |---|---|
@@ -70,11 +134,11 @@
 | **v2 smoke test** | ✅ Done 2026-10-06 08:31–11:31 UTC (AKS stopped 11:35). 9/9 runs clean; B1 hold graceful; SLO-violation seconds replicate. **Pre-registered gate FAIL on one cell** (shipping H3 error rate 5.32 / 6.97%, one 15 s HPA cycle apart). (Part 08 §8.12) |
 | **Open-loop campaign** | ✅ Rep blocks 1–2 done: 72/72 at 2026-10-07 13:31 UTC (H1 = 80%; positions 1 and 9 re-run), AKS stopped 13:33:57, all raw files checksum-verified. **Pre-registered gate (rule v2): FAIL** — G1–G4 pass in all 72 runs; G5 fails in 1 run; G6 fails in 3 of 24 cells, all CPU-based (request-rate cells reproducible 12/12; finding #23). Pre-registered consequence: stop. **User decision (2026-10-07): continue with reps 3–5 as a documented deviation** — the open-loop campaign stays the thesis dataset; analysis plan in Part 12, pushed (`b7fa4d3`) before any new run. **✅ Campaign complete: 180/180** (reps 3–5 from 2026-10-07 14:32 to 2026-10-09 02:47 UTC, no failure; AKS stopped 02:50:54). All 187 raw files checksum-verified; data-quality rules (Part 12 §12.2): G1–G4 pass in all 180 runs, no re-runs needed, G5 flag only in auth H2 oscillating rep 1. ≈61.6 h ≈ $31.8 of AKS in total (estimate). (Part 08 §8.13, Part 12) |
 | **Analysis (Phase 4)** | ✅ **Part 12 analyses A1–A6 done 2026-10-09** on all 180 runs, plus the exploratory session check (`scripts/analyze_openloop_campaign.py`, `9c5dc8c`; tables and working figures in `experiment-results-openloop/analysis/part12/`). 5 of 36 planned tests significant; results in Part 08 §8.16 and findings #24–#28. **Next:** thesis figures (`thesis-figures/` PNGs are from superseded data) and the decomposition table (metric effect = H2 vs H3). |
-| **Writing** | BAB 1–3 drafted in `Thesis.docx` (repo root, untracked; saved 2026-10-05; called `Skripsi_Ignatius_Kevin_Wijaya.docx` in June). **2026-10-09: BAB 1–3 rewritten around the open-loop method as Word tracked changes** in `Thesis-1.1.docx` (untracked): open-loop generator, load shedding, pre-login, H1 = 80%, outcomes O1–O5, the analysis plan, the gate and the deviation, research data with the DOI; consistency edits in BAB 1–2, both abstracts and the references; hypotheses unchanged. A memo asks the supervisor to approve 3 decisions (pending). **Next: BAB 4–5 — everything needed is in [Part 13](thesis_blueprint/13-bab4-bab5-brief.md).** |
+| **Writing** | BAB 1–3 drafted in `Thesis.docx` (repo root, untracked; saved 2026-10-05; called `Skripsi_Ignatius_Kevin_Wijaya.docx` in June). **2026-10-09: BAB 1–3 rewritten around the open-loop method as Word tracked changes** in `Thesis-1.1.docx` (untracked): open-loop generator, load shedding, pre-login, H1 = 80%, outcomes O1–O5, the analysis plan, the gate and the deviation, research data with the DOI; consistency edits in BAB 1–2, both abstracts and the references; hypotheses unchanged. A memo asks the supervisor to approve 3 decisions (pending). **Next: BAB 4–5 — everything needed is in Part 13.** |
 
 ---
 
-## Headline results — closed-loop final dataset (Part 01, findings #13–#16; methodology background — the open-loop campaign is the thesis dataset, Part 12)
+### Headline results — closed-loop final dataset (Part 01, findings #13–#16; methodology background — the open-loop campaign is the thesis dataset, Part 12)
 
 p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 
@@ -101,7 +165,7 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 
 ---
 
-## Headline — open-loop study (Part 08; findings #17–#28)
+### Headline — open-loop study (Part 08; findings #17–#28)
 
 - **Pilot v1 (2026-10-05/06, 20 runs, spike):** auth 2→30 req/s (SLO 1.5 s), shipping 10→105 req/s (SLO 1.2 s), 5 s
   timeout, k6 0.46.0.
@@ -155,14 +219,14 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 
 ---
 
-## Decision log
+### Decision log
 
 | Date | Decision | Reason | Detail |
 |---|---|---|---|
 | 2026-04-13/14 | Auth/product CPU request 100m → 250m; H3/K1 threshold 50 → 5 (auth) | Tiny requests made CPU HPA unfairly eager; 50 req/s was unreachable from Prometheus' observed rate | Part 01 #2–#4, Part 02 |
 | 2026-04-16 | Core non-CPU service pivots from product-service to the new shipping-rate-service; product kept as appendix | Product's single database became the bottleneck (scaling the wrong tier) | Part 01 #6–#11, Part 02 |
 | 2026-04-17 | Shipping: `ramping-vus`, PEAK_VUS = 80, threshold 15 req/s/pod | Calibration ladder; threshold must stay silent at warm-up | Part 03 |
-| (title) | Title v5 with "Efisiensi Resource" approved | Reflects the two-factor design; Pak Cahya's wording | Part 04 |
+| (title) | Title v5 with "Efisiensi Resource" approved | Reflects the two-factor design; the supervisor's wording | Part 04 |
 | (platform) | 3× D4as_v5; in-cluster PostgreSQL, ACR, in-cluster k6, in-cluster Prometheus/Grafana; KEDA add-on; prometheus-adapter via Helm | Headroom for unbiased benchmarking; constant DB; no LB/network noise | Part 05 |
 | 2026-08-15 | `noConnectionReuse: true` everywhere; auth → closed-loop `ramping-vus` (1→12 VUs); `setup()` login-first; auth rate window back to 1 m | Connection pinning starved new pods; open-loop meltdowns; constant 120-failure floor; 30 s window under-sampled | Part 01 #12, #16 |
 | 2026-08-15 | Re-run all 180 runs (not only burst patterns) | Internal consistency after the generator change | Part 01 #12, Part 02 |
@@ -188,7 +252,7 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 
 ---
 
-## Corrections and contradictions recorded (2026-10-05 → 10-09)
+### Corrections and contradictions recorded (2026-10-05 → 10-09)
 
 - Auth `BASE_VUS=1` throughput: **11.6–15.9 req/s**, not ≈6 (Part 01 "validated on AKS"; same stale comment in
   `k6-auth-job.yaml`).
@@ -240,7 +304,7 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 
 ---
 
-## Open items and next steps
+### Open items and next steps
 
 1. **Campaign complete (2026-10-09):** 180/180 runs, verified and merged; data-quality rules passed with no re-runs
    needed (Part 08 §8.13).
@@ -252,7 +316,7 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
    only, Part 11 §11.7).
 4. **Writing:** the BAB 3 rewrite around the open-loop method is **done (2026-10-09)** as tracked changes in
    `Thesis-1.1.docx` (awaiting the owner's review in Word and the supervisor's approval of 3 decisions).
-   **Next: BAB 4–5**, planned and written from [Part 13](thesis_blueprint/13-bab4-bab5-brief.md), which also lists the
+   **Next: BAB 4–5**, planned and written from Part 13, which also lists the
    open decisions to settle first (§13.11) and the known issues (§13.12).
 5. **Research data (Part 11 §11.7):** done 2026-10-09: the Azure Activity Log and daily billed costs exported
    privately, the dataset tagged `openloop-dataset-v1` on `c1e72e2`, and the repository cleaned up (green CI, README,
@@ -281,7 +345,7 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 
 ---
 
-## Section-number map (for references in older notes and documents)
+### Section-number map (for references in older notes and documents)
 
 | Old reference | Now in |
 |---|---|

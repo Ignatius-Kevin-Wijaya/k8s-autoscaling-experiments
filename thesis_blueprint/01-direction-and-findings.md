@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 01: Thesis Direction, Validated State and Confirmed Findings
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > Sections moved verbatim from the single-file blueprint on 2026-10-06; original section numbers (§N) and finding numbers (#N) are kept so every cross-reference still resolves. Later additions are marked with their date.
 
@@ -91,6 +97,7 @@ The thesis has evolved through five iterations:
 10. **The final controlled non-CPU comparison should use the implemented wait-dominant shipping-rate-service, not the current product-service.** The shipping path fans out asynchronously to three carrier endpoints with controlled delay, making it methodologically cleaner against auth-service than a DB-sensitive product workload.
 
 11. **Product-service still belongs in the thesis, but as an exploratory or appendix result.** It demonstrates a valuable real-world limitation: scaling the wrong tier can make HPA and KEDA both look worse, even when the autoscaler itself is functioning correctly.
+    - ⚠️ **Caveat (audit of 2026-10-09):** the product-service runs behind findings #6–#11 date from April 2026, before the connection-reuse fix (#12). The B1-vs-B2 contrast in #8 is not affected — B2's five pods existed before k6 opened its connections, so they shared the load — and H1 never scaled. But K1's result "after scaling to 3 replicas" is confounded: pods added after the connections opened received no traffic. No product-service run exists after the fix. Decide how to present the appendix (Part 13 §13.11–§13.12); BAB 3.2.4 of the draft quotes these April numbers.
 
 12. **🚨 ALL PRE-2026-08-15 RESULTS ARE SUPERSEDED. The entire 180-run dataset was re-run after a load-generator defect was found and fixed.** k6 VUs held HTTP/1.1 keep-alive connections for the whole run, and kube-proxy load-balances per *new* connection — so pods added by the autoscaler after the VUs connected received **zero traffic**, and scaling up could not reduce latency. Measured on the old data: in **20 of 20** autoscaled shipping spike runs, ONE pod ran at 367–396m CPU while every other pod sat at 1–4m. The control that proves it: B2's five *fixed* pods spread evenly (167/124/122/106/76m), because its pods existed before the VUs connected. Fixed by `noConnectionReuse: true` in all six k6 scenarios (commit `7fde0a2`). Justification for BAB 3: the tests hit the Service ClusterIP directly, bypassing the NGINX ingress that re-resolves endpoints in production, so disabling reuse restores realistic redistribution rather than distorting the workload. **Any number in this document dated before 2026-08-15 is an artifact and must not be used.**
 

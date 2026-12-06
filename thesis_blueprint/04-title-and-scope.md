@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 04: Title and Scope (§2–§3)
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > Sections moved verbatim from the single-file blueprint on 2026-10-06; original section numbers (§N) and finding numbers (#N) are kept so every cross-reference still resolves. Later additions are marked with their date.
 
@@ -7,7 +13,7 @@
 
 ## 2. Final Thesis Theme and Title Recommendation
 
-### Final Title (approved by Pak Cahya)
+### Final Title (approved by the supervisor)
 
 > **"Analisis Pengaruh Jenis Metrik Penskalaan dan Mekanisme Autoscaler (HPA vs KEDA) terhadap Responsivitas dan Efisiensi Resource Aplikasi Microservices pada Kubernetes"**
 
@@ -21,7 +27,7 @@ This title has been refined through 5 iterations:
 | v2 | "...Konfigurasi Threshold dan Scaling Policy pada HPA..." | HPA-only, narrow scope |
 | v3 | "...Penskalaan Reaktif Berbasis CPU (HPA) dan Event-Driven Berbasis Request Rate (KEDA)...pada Azure Kubernetes Service" | Framed as 2-way HPA vs KEDA comparison — doesn't reflect H3 (HPA + request-rate), 27 words, double parenthetical, over-specifies platform |
 | v4 | "...Jenis Metrik Penskalaan dan Mekanisme Autoscaler (HPA vs KEDA)...Efisiensi Biaya...pada Kubernetes" | ✅ Reflects factorial design (two independent variables), 18 words, clean, generalizable |
-| **v5 (approved)** | v4 with "Efisiensi Resource" in place of "Efisiensi Biaya" | ✅ Approved by Pak Cahya |
+| **v5 (approved)** | v4 with "Efisiensi Resource" in place of "Efisiensi Biaya" | ✅ Approved by the supervisor |
 
 ### Why This Title — Decision by Decision
 
@@ -43,9 +49,14 @@ This captures the engine factor: HPA controller vs KEDA operator. The parentheti
 
 **4. Two output dimensions, not three**
 
-The previous title had "Responsivitas, Efisiensi Resource, dan Biaya Operasional" — three outputs. But "Efisiensi Resource" (are pods wasting CPU?) and "Biaya Operasional" (how much does it cost in dollars?) are closely related: wasting resources IS the cause of high cost. They are merged into one output dimension. The approved wording is **"Efisiensi Resource"** (Pak Cahya's choice over "Efisiensi Biaya" and "Sumber Daya"). The thesis still MEASURES all three things (latency, utilization, dollar cost) — the title just groups them into two clean categories:
+The previous title had "Responsivitas, Efisiensi Resource, dan Biaya Operasional" — three outputs. But "Efisiensi Resource" (are pods wasting CPU?) and "Biaya Operasional" (how much does it cost in dollars?) are closely related: wasting resources IS the cause of high cost. They are merged into one output dimension. The approved wording is **"Efisiensi Resource"** (the supervisor's choice over "Efisiensi Biaya" and "Sumber Daya"). The thesis still MEASURES all three things (latency, utilization, dollar cost) — the title just groups them into two clean categories:
 - **Responsivitas** = p95 latency, error rate, time-to-scale (performance)
 - **Efisiensi Resource** = Resource Cost Index, pod utilization ratio (resource/cost efficiency)
+
+> **Thesis dataset (note added 2026-10-09):** the open-loop campaign measures *Responsivitas* as O1 seconds over the p95
+> SLO, O2 error %, O3 goodput and O4 time to scale, and *Efisiensi Resource* as O5 Ready replica-seconds and CPU
+> core-seconds — the Resource Cost Index is proportional to replica-seconds because every pod of a tested service
+> requests the same 250m ([Part 12](12-deviation-and-analysis-plan.md) §12.3; BAB 3.3.4 of the tracked draft).
 
 **5. "Aplikasi Microservices" instead of "Layanan Microservices"**
 

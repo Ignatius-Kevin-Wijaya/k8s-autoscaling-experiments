@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 05: AKS Architecture and Platform/Tooling Decisions (§4–§5)
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > Sections moved verbatim from the single-file blueprint on 2026-10-06; original section numbers (§N) and finding numbers (#N) are kept so every cross-reference still resolves. Later additions are marked with their date.
 
@@ -133,6 +139,11 @@ This is the total when the tested service is at maxReplicas (5), k6 is running, 
 | **Request headroom** | **~6560m (57%)** | ✅ Strong — scheduler still has ample room to place pods |
 | Total CPU limits (peak) | ~13100m | |
 | **Limit oversubscription** | **~1520m (13%)** | ✅ Acceptable for bursty workloads, but watch contention during concurrent peaks |
+
+> **Open-loop campaign (the thesis dataset; note added 2026-10-09):** the budget above uses the closed-loop k6 Job
+> (request 500m, limit 1500m). The open-loop k6 Job requests 1000m and is limited to 2000m (`k6-openloop-pilot.yaml`,
+> below), so at peak the requests are ≈5,520m — headroom ≈6,060m (52%) — and the limits ≈13,600m — oversubscription
+> ≈2,020m (17%). Same budget method, so these are estimates like the figures above. BAB 3 (Tabel 3.8) uses these values.
 
 **What the numbers mean:**
 
