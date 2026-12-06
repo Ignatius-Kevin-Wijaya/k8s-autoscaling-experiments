@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 12: Deviation After the Gate and Pre-Registered Analysis Plan
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > Written 2026-10-07, after the open-loop campaign's rep blocks 1–2 (72 runs) and **before any rep 3–5 data
 > exists**. It is committed and pushed before reps 3–5 start, so its timestamp predates that data; the commit is

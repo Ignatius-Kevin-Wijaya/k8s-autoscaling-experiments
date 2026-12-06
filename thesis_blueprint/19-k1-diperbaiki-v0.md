@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 19: Eksperimen 2 "K1 diperbaiki" — Usulan v0.8.3
 
+> **Bagian riwayat (penanda ditambahkan 2026-12-06).** Bagian ini milik K2 (Kampanye 2), desain yang diuji di kind
+> tetapi tidak pernah dijalankan di *cloud*, lalu digantikan topik A. Eksperimen konfirmatori tesis adalah topik A:
+> desain di [Part 23](23-topik-a-shedding-sinyal-v0.md), sedangkan catatan gerbang, *campaign*, dan analisis di
+> [Part 24](24-catatan-gerbang-topik-a.md). Part 14, 17, 22, dan beberapa tinjauan yang disebut di sini tidak
+> diterbitkan.
+
 > Ditulis 2026-10-18 atas usulan pemilik: mengulang Kampanye 1 (K1) dengan perubahan sesedikit mungkin, sebagai
 > alternatif yang lebih ringan dari Kampanye 2-ringan (Part 17). **v0.1** menerapkan temuan tinjauan *red team* atas Part 17
 > yang juga berlaku di sini (pemetaan di 19.8). **v0.2** menambahkan konfigurasi H2p (CPU lewat Prometheus) sehingga

@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 11: Provenance, Validity and Defense Q&A
 
+> **Historical part (marker added 2026-12-06).** This part belongs to K1, the HPA vs KEDA study on AKS that was the
+> thesis dataset until October 2026 and is now the preliminary study of the thesis; read "the thesis" below as K1.
+> The confirmatory experiment of the thesis is topik A: design in [Part 23](23-topik-a-shedding-sinyal-v0.md), gate
+> record, campaign and analysis in [Part 24](24-catatan-gerbang-topik-a.md). Parts 13–17 and 22, mentioned in places,
+> are not published.
+
 > Part of the thesis blueprint — index and executive summary: [thesis_blueprint.md](../thesis_blueprint.md).
 > New part, written 2026-10-06. Purpose: answer the questions a supervisor or examiner asks about the experiment —
 > *where does this value come from, why this value, is it valid, and how do we know the results are real?* Every value

@@ -1,5 +1,11 @@
 # Tinjauan red team independen: desain eksperimen "K1 diperbaiki" (Part 19 v0.6.1)
 
+> **Bagian riwayat (penanda ditambahkan 2026-12-06).** Bagian ini milik K2 (Kampanye 2), desain yang diuji di kind
+> tetapi tidak pernah dijalankan di *cloud*, lalu digantikan topik A. Eksperimen konfirmatori tesis adalah topik A:
+> desain di [Part 23](23-topik-a-shedding-sinyal-v0.md), sedangkan catatan gerbang, *campaign*, dan analisis di
+> [Part 24](24-catatan-gerbang-topik-a.md). Part 14, 17, 22, dan beberapa tinjauan yang disebut di sini tidak
+> diterbitkan.
+
 > Ditulis 2026-10-19 oleh sesi peninjau independen, satu fase (tanpa cek silang), atas brief `tools/redteam-k1-v061/brief.md`.
 > Objek: `tools/redteam-k1-v061/bahan/19-k1-diperbaiki-v0.6.1-salinan.md` (rujukan baris ditulis `salinan:baris`).
 > Ini bukan gerbang 6 protokol. Tidak ada berkas blueprint yang diubah, tidak ada perintah *cloud*, tidak ada *commit*.

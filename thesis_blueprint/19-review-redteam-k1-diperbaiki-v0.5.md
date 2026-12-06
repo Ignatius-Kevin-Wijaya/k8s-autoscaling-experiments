@@ -1,8 +1,14 @@
 # Thesis Blueprint — Part 19: Tinjauan *red team* atas "K1 diperbaiki" v0.5
 
+> **Bagian riwayat (penanda ditambahkan 2026-12-06).** Bagian ini milik K2 (Kampanye 2), desain yang diuji di kind
+> tetapi tidak pernah dijalankan di *cloud*, lalu digantikan topik A. Eksperimen konfirmatori tesis adalah topik A:
+> desain di [Part 23](23-topik-a-shedding-sinyal-v0.md), sedangkan catatan gerbang, *campaign*, dan analisis di
+> [Part 24](24-catatan-gerbang-topik-a.md). Part 14, 17, 22, dan beberapa tinjauan yang disebut di sini tidak
+> diterbitkan.
+
 > Ditulis 2026-10-19. Objek: [19-k1-diperbaiki-v0.md](19-k1-diperbaiki-v0.md) (isi v0.5, 2026-10-19), dinilai sebagai
 > **desain eksperimen** untuk skripsi S1. Ini tinjauan awal atas draf yang belum dibekukan, **bukan** gerbang 6 protokol.
-> Brief: [tools/redteam-k1-diperbaiki/brief.md](../tools/redteam-k1-diperbaiki/brief.md). Tidak ada perintah *cloud*
+> Brief: `tools/redteam-k1-diperbaiki/brief.md`. Tidak ada perintah *cloud*
 > yang dijalankan; analisis lokal memakai data repo (skrip di *scratchpad* sesi, bukan di repo; ringkasan hasil di
 > Lampiran A). Anggaran, biaya, dan jadwal tidak dipakai sebagai faktor skor.
 >

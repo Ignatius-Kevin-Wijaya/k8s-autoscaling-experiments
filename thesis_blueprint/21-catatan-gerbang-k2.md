@@ -1,5 +1,11 @@
 # Thesis Blueprint — Part 21: Catatan gerbang Kampanye 2 (K2) dan log gerbang 3 (kind)
 
+> **Bagian riwayat (penanda ditambahkan 2026-12-06).** Bagian ini milik K2 (Kampanye 2), desain yang diuji di kind
+> tetapi tidak pernah dijalankan di *cloud*, lalu digantikan topik A. Eksperimen konfirmatori tesis adalah topik A:
+> desain di [Part 23](23-topik-a-shedding-sinyal-v0.md), sedangkan catatan gerbang, *campaign*, dan analisis di
+> [Part 24](24-catatan-gerbang-topik-a.md). Part 14, 17, 22, dan beberapa tinjauan yang disebut di sini tidak
+> diterbitkan.
+
 > Dibuat 2026-10-21 sebagai berkas catatan gerbang yang diwajibkan protokol eksperimen (`~/.claude/CLAUDE.md`,
 > "Enforcement") untuk desain K2 di [Part 19](19-k1-diperbaiki-v0.md) v0.8.2. Tanpa catatan ini setiap gerbang dianggap
 > terbuka. Isinya: status ketujuh gerbang (21.0), log gerbang 3 di kind (21.1–21.9), dan cara menjalankan perkakas
