@@ -591,6 +591,10 @@ Seconds over SLO per cell (rep 1 / rep 2; bold = G6 fail):
   magnitude (§8.7, indicative); the request-rate metric-blindness failure mode and why the v2 services shed load.
 - **New candidate finding for BAB 4/5:** pod-exported request-rate metrics fail exactly when needed under overload
   unless the service sheds load (or the metric is measured upstream).
+- **Done (2026-10-09):** BAB 3 now presents these items — the generator rationale, admission control with the cap
+  rule, the pre-login, the ConfigMap overlay, the open-loop outcomes and the gate with its deviation — as tracked
+  changes in `Thesis-1.1.docx`; the disclosures above and the results go into BAB 4–5 as planned in
+  Part 13.
 
 ## 8.15 Operations quick reference
 

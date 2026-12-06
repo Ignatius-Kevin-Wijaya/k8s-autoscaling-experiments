@@ -10,6 +10,13 @@
 > text below that quotes closed-loop numbers (§4.5–§4.6, §5.1–§5.2) is a template, to be rewritten from those analyses.
 > The results are in Part 08 §8.16 and findings #24–#28; the full tables are in
 > `experiment-results-openloop/analysis/part12/report.md`.
+>
+> **Update (2026-10-09, evening):** BAB 1–3 are drafted to this outline and were rewritten around the open-loop method
+> as tracked changes (`Thesis-1.1.docx`). **For BAB 4–5 use Part 13**: it keeps
+> the template mapping below but gives the open-loop content, every result table, a proposed reading per research
+> question and hypothesis, the recommendation and *saran* inputs, and the open decisions. The BAB 4–5 draft text below
+> (§4.4–§4.6, §5.1–§5.2) quotes closed-loop numbers, the Resource Cost Index and "H3 vs H1" / "K1 vs H1" — do not copy
+> it into the thesis.
 
 ---
 
@@ -279,6 +286,8 @@ Include 1-2 paragraphs explaining the logical flow. **Length:** 1 page.
 
 **What to write:**
 - Azure Student Subscription: $150/month credit, limitations
+  *(2026-10-09: unverified — check the subscription type and its credit against the Azure account before writing it;
+  the draft's "kredit Azure for Students" came from this line.)*
 - AKS Free Tier: what's included, what limitations exist
 - Region: Indonesia Central (`indonesiacentral`)
 - Cluster specification: 3× Standard_D4as_v5, Ephemeral OS disk, Azure CNI Overlay networking
@@ -478,6 +487,9 @@ From observation data (3.2.4), identify:
 - Include 95% confidence intervals *(2026-10-09: for the thesis dataset, report median, min and max over the 5 reps
   per Part 12 A1, with O1 seconds over SLO as the primary column; window p95 is "fail" in most autoscaled open-loop
   runs because more than 5% of their requests failed)*
+- *(2026-10-09, evening:)* the table template above is closed-loop. For the thesis dataset use the A1 tables in
+  Part 13 §13.6.3 — O1–O5 as median [min–max] per service × pattern × config; no Resource
+  Cost Index or scaling-event column (O5 replaces the cost index; anti-phase scale-downs come from A4).
 - Include the annotated scaling timeline visualizations (Strategy 3) for 3-5 most interesting runs
 - Show the synchronized multi-panel charts: RPS, Pod Count, p95 Latency, CPU — with H1/H2/H3/K1 overlaid
 - **Length:** 8-12 pages (tables + figures — this is the heaviest section)
@@ -504,6 +516,8 @@ From observation data (3.2.4), identify:
 - Interpret using the final values in §9 Strategy 4: the decomposition is mostly null; metric and engine separate only on shipping spike
   *(2026-10-09: those are closed-loop values; for the thesis dataset take the metric effect as H3 vs H2 — they share
   the behavior block — and fill the table from the Part 12 analyses)*
+  *(2026-10-09, evening: the "combined K1 vs H1" column is not a planned contrast — H1 vs H2 (default vs tuned) is;
+  the inputs and a proposed reading are in Part 13 §13.6.4 and §13.7.)*
 - Discuss what this means practically
 
 **C. Perbandingan per Load Pattern:**
@@ -524,6 +538,8 @@ From observation data (3.2.4), identify:
 - The Pareto plot (Strategy 2): Cost vs Latency scatterplot with Pareto frontier drawn
 - Identify which configurations are Pareto-optimal for each service type
 - Interpret the post-fix evidence: shipping gradual is one cluster on the B2 floor separated only by cost; shipping spike shows a genuine ranking (K1 < H3 < H2 < H1); shipping oscillating is a failure cluster; auth is a tight cluster per pattern (K1 oscillating the one outlier at +9.2% vs B2).
+  *(2026-10-09, evening: closed-loop reading — for the thesis dataset use Part 12 A5, O5 against O1, in
+  Part 13 §13.6.9.)*
 
 **B. Recommendation Matrix:**
 
@@ -534,9 +550,13 @@ From observation data (3.2.4), identify:
 | CPU-bound (crypto, compression) | HPA (default) | CPU | CPU correlates with load, simpler setup; post-fix auth data shows every autoscaler within ~3% of B2 (K1 oscillating +9.2%) |
 | Mixed read-heavy / DB-backed | KEDA or HPA + custom metric preferred, but validate HPA empirically | Usually request rate | CPU may still retain signal, so the correct choice depends on measured workload regime |
 
+*(2026-10-09, evening: the matrix above rests on closed-loop numbers; a draft matrix built on the thesis dataset is in
+Part 13 §13.9.)*
+
 **C. Evaluation Against User Needs (from 3.2.2):**
 - Does autoscaling meet the fast scale-up requirement? → Compare time-to-scale across methods
-- Does autoscaling meet cost efficiency? → Compare Resource Cost Index vs baseline
+- Does autoscaling meet cost efficiency? → Compare Resource Cost Index vs baseline *(thesis dataset: O5 replica-seconds
+  and CPU core-seconds against B2, Part 13 §13.6.9)*
 - Which configuration best balances both? → Point to Pareto frontier
 
 **Length:** 4-5 pages with Pareto plots and recommendation table
@@ -552,6 +572,8 @@ From observation data (3.2.4), identify:
   1. "Pada auth-service yang CPU-bound, seluruh autoscaler menghasilkan p95 dalam kisaran ~3% dari baseline B2 pada ketiga pola beban (kecuali K1 pada pola oscillating, +9,2%), sehingga jenis metrik maupun engine tidak berpengaruh material. Pada shipping-rate-service yang wait-dominant, seluruh autoscaler setara di lantai B2 pada pola gradual (916–920 ms); keunggulan request rate hanya muncul pada pola spike (K1 941 ms vs H1 1101 ms); dan pada pola oscillating seluruh konfigurasi gagal (konfigurasi terbaik, H1, hanya menutup 26% gap B1→B2)."
   2. "Dekomposisi menunjukkan bahwa efek jenis metrik dan arsitektur engine sebagian besar mendekati nol; keduanya hanya terpisah pada shipping-rate-service pola spike (efek metrik −10,4%, efek engine −4,7%, gabungan −14,5%). Interaksi beban kerja × pola beban lebih dominan dibanding jenis metrik maupun engine."
   3. "Konfigurasi Pareto-optimal ditentukan setelah Resource Cost Index dihitung. Dari sisi latensi: pada pola gradual seluruh autoscaler setara sehingga biaya menjadi pembeda; pada pola spike K1 unggul untuk layanan wait-dominant; dan pada pola oscillating tidak ada konfigurasi yang memadai untuk layanan wait-dominant. Temuan product-service dilaporkan terpisah sebagai kasus dependency-limited."
+- *(2026-10-09, evening: the three sample conclusions above quote closed-loop values and must not be used; proposed
+  open-loop answers and hypothesis verdicts are in Part 13 §13.7.)*
 - Confirm or refute each hypothesis from 1.3
 - **Critical rule from template:** "Tidak boleh membuat kesimpulan hanya berisi sistem yang telah berjalan tanpa memberikan bukti data yang kuat." → Every conclusion must reference specific measured values and statistical test results.
 - **Length:** 1-2 pages
@@ -574,5 +596,8 @@ From observation data (3.2.4), identify:
 5. Pengujian pada domain aplikasi lain (streaming, batch processing, ML inference)
 6. Variasi periode osilasi, service time, dan baseline replica pada lebih dari satu workload wait-dominant untuk menguji mekanisme kegagalan pola oscillating (temuan #14)
 7. *(added 2026-10-06)* Mengukur request rate di hulu (gateway/ingress, atau KEDA HTTP add-on) dibandingkan dengan metrik yang diekspor pod, serta pengaruh load shedding terhadap autoscaling di bawah beban open-loop (temuan #19, #22)
+
+*(2026-10-09, evening: the practitioner advice above is closed-loop; updated candidates for both lists are in
+Part 13 §13.9.)*
 
 **Length:** 1 page

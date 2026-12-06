@@ -47,6 +47,11 @@ The previous title had "Responsivitas, Efisiensi Resource, dan Biaya Operasional
 - **Responsivitas** = p95 latency, error rate, time-to-scale (performance)
 - **Efisiensi Resource** = Resource Cost Index, pod utilization ratio (resource/cost efficiency)
 
+> **Thesis dataset (note added 2026-10-09):** the open-loop campaign measures *Responsivitas* as O1 seconds over the p95
+> SLO, O2 error %, O3 goodput and O4 time to scale, and *Efisiensi Resource* as O5 Ready replica-seconds and CPU
+> core-seconds — the Resource Cost Index is proportional to replica-seconds because every pod of a tested service
+> requests the same 250m ([Part 12](12-deviation-and-analysis-plan.md) §12.3; BAB 3.3.4 of the tracked draft).
+
 **5. "Aplikasi Microservices" instead of "Layanan Microservices"**
 
 "Layanan" means "services." "Microservices" already means "micro-services." So "Layanan Microservices" = "microservices services" — redundant. "Aplikasi Microservices" (microservices application) is correct and refers to the e-commerce application being tested.

@@ -44,7 +44,7 @@ applied unequally. §11.5 lists every judgment call with its alternatives.
 
 | Setting | Value | Src | Reason and evidence |
 |---|---|---|---|
-| Cluster | AKS, 3× Standard_D4as_v5, Kubernetes 1.33.7 | J | Enough headroom that pods never wait for a node: 57% of requested CPU still free with the tested service at 5 replicas (Part 05). |
+| Cluster | AKS, 3× Standard_D4as_v5, Kubernetes 1.33.7 | J | Enough headroom that pods never wait for a node: with the tested service at 5 replicas, ≈52% of requested CPU still free in the open-loop campaign (k6 Job requesting 1000m), 57% in the closed-loop campaign (k6 at 500m) — estimates from the budget in Part 05 (corrected 2026-10-09). |
 | Images | Same `:latest` images for every run (`imagePullPolicy: Always`); open-loop code delivered by a ConfigMap overlay | J | ACR Tasks unavailable in Indonesia Central; identical images avoid dependency drift. Code inside the running pods verified file by file against git before the campaign (Part 08 §8.13). |
 
 ### C. Pods
@@ -261,6 +261,7 @@ The data in the release is identical to the dataset tag `openloop-dataset-v1`; o
 and these notes changed in between.
 
 **Still to do:** a "research data and reproducibility" section in BAB 3 or an appendix that cites the version DOI.
+*(Done 2026-10-09: drafted as BAB 3.3.7 in the tracked draft, citing the version DOI as Wijaya (2026).)*
 
 ## 11.8 Ready answers to common questions
 

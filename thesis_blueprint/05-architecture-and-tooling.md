@@ -134,6 +134,11 @@ This is the total when the tested service is at maxReplicas (5), k6 is running, 
 | Total CPU limits (peak) | ~13100m | |
 | **Limit oversubscription** | **~1520m (13%)** | ✅ Acceptable for bursty workloads, but watch contention during concurrent peaks |
 
+> **Open-loop campaign (the thesis dataset; note added 2026-10-09):** the budget above uses the closed-loop k6 Job
+> (request 500m, limit 1500m). The open-loop k6 Job requests 1000m and is limited to 2000m (`k6-openloop-pilot.yaml`,
+> below), so at peak the requests are ≈5,520m — headroom ≈6,060m (52%) — and the limits ≈13,600m — oversubscription
+> ≈2,020m (17%). Same budget method, so these are estimates like the figures above. BAB 3 (Tabel 3.8) uses these values.
+
 **What the numbers mean:**
 
 1. **Request headroom of 57%** means the Kubernetes scheduler can place every pod without any `Pending` issues. Even if you doubled the autoscaled replicas to `maxReplicas: 10`, you'd still have ~3760m headroom.

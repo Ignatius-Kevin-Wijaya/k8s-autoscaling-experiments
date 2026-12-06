@@ -87,7 +87,7 @@ titik pemicu dan umur bacaan disamakan.
 
 **Hubungan dengan Part 17 dan tinjauan *red team*.** Kondisi eksperimen ini hampir sama dengan Kampanye 2-ringan v0,
 tanpa lapisan tambahannya (set hipotesis baru, TOST sebagai hipotesis, SENS-f, keluaran primer baru), ditambah H2p yang
-di Part 17 hanya modul opsional. Tinjauan *red team* (2026-10-18, [17-review-redteam-ringan-v0.md](17-review-redteam-ringan-v0.md))
+di Part 17 hanya modul opsional. Tinjauan *red team* (2026-10-18, `17-review-redteam-ringan-v0.md`)
 menyarankan jalur yang lebih sempit: *shipping* K1 tidak diubah dan Hipotesis 1 hanya dilaporkan sebagai prediksi
 terhitung. Bagian ini tetap mendesain ulang *shipping*, tetapi bersyarat (cek (c) dan syarat informativitas, 19.3.5);
 bila syaratnya gagal, Hipotesis 1 dilaporkan sebagai tidak dapat diuji, sejalan dengan jalur *red team* itu.
@@ -108,7 +108,7 @@ Tinjauan *red team* awal atas Part 17 (2026-10-18) dipetakan ke 19.8; itu bukan 
 Part 19 v0.5 (2026-10-19, skor 6/10; [19-review-redteam-k1-diperbaiki-v0.5.md](19-review-redteam-k1-diperbaiki-v0.5.md))
 dipetakan ke 19.11; itu juga bukan gerbang 6. Tinjauan independen atas v0.6.1 (2026-10-19, skor 6/10;
 [19-review-redteam-k1-diperbaiki-v0.6.1.md](19-review-redteam-k1-diperbaiki-v0.6.1.md)) dipetakan ke 19.12; itu juga bukan
-gerbang 6. **Keputusan pemilik 2026-10-19: tidak ada tinjauan *red team* lagi sebelum gerbang 6** (diubah pemilik 2026-10-22: satu tinjauan independen atas v0.8.2 dan hasil gerbang 3 di kind, juga bukan gerbang 6); gerbang 6 dijalankan
+gerbang 6. **Keputusan pemilik 2026-10-19: tidak ada tinjauan *red team* lagi sebelum gerbang 6** (diubah pemilik 2026-10-22: satu tinjauan independen atas v0.8.2 dan hasil gerbang 3 di kind, juga bukan gerbang 6; diubah lagi 2026-10-26: satu tinjauan independen atas desain v0.8.3 dibanding K1 dan register parameternya, sebelum *ladder*, juga bukan gerbang 6); gerbang 6 dijalankan
 atas rencana yang sudah dibekukan, bersama data pilot. Kriteria keluar dari perencanaan ke gerbang 3: 19.12.3. Deviasi dari
 protokol: **satu, dicatat 2026-10-20 (keputusan pemilik, 19.13 butir 13):** langkah gerbang 4 "estimasi varians lalu pilih
 jumlah repetisi lewat simulasi daya" dipenuhi dengan varians K1 sebagai pilot eksternal, dihitung sebelum pilot K2, karena
@@ -116,7 +116,9 @@ pilot K2 hanya 1 blok per strata dan tidak memberi varians. Risikonya (SD K2 bis
 sensitivitas di 19.3.7.
 
 **v0.8 (2026-10-20)** menerapkan keputusan pemilik, bukan temuan tinjauan (19.13). Butir yang mengubah operasionalisasi
-proposal (P13, P14, P18, P26, dan penghapusan hipotesis kalibrasi P10) menunggu konfirmasi pembimbing sebelum gerbang 5;
+proposal (P13, P14, P18, P26, dan penghapusan hipotesis kalibrasi P10) menunggu konfirmasi pembimbing sebelum gerbang 5
+(**diubah pemilik 2026-10-23: konfirmasi pembimbing atas butir-butir ini dilewati**; butir tersebut menjadi DEC pemilik
+dan pengungkapannya di BAB 3 tetap; tinjauan gerbang 6 oleh pembimbing menurut protokol tidak terhapus oleh keputusan ini);
 pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal diperbarui di 19.12.2–19.12.3.
 
 ## 19.2 Perubahan dari K1
@@ -416,10 +418,14 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
     batas (iii) λ_runtuh, r dihitung ulang, dan transien diulang pada λp baru, paling banyak dua kali [DEC]; **B2** (N
     *pod*) lolos bila fraksi buruknya ≤ lantai + δ_min, dengan lantai = fraksi buruk N *pod* yang sama pada langkah tunak
     λp di *ladder* N *pod*; gagal → N + 1 sebelum pembekuan (PM8 kini punya pemicu tertulis). Antrean *accept* setiap *pod*
-    (kolom `rx_queue` baris LISTEN di `/proc/net/tcp*`) dan `TcpExt ListenOverflows/ListenDrops` dibaca tiap 5 s **di
+    (kolom `rx_queue` baris LISTEN di `/proc/net/tcp*`) dan `TcpExt ListenOverflows/ListenDrops` dibaca dengan jeda 5 s
+    setelah setiap pembacaan (terukur di kind median 5,6–6,3 s, maks 8,9 s) **di
     dalam *namespace* jaringan *pod*** sebagai bukti antrean tersembunyi; *collector* netstat *node-exporter* yang diusulkan
-    tinjauan tidak dipakai karena membaca *namespace host* dan tidak melihat *socket pod* [P; dicek di kind, Part 21 F27].
-    Biaya: ±35 menit klaster per sesi *ladder* (±US$1 pada ukuran dasar) [H].
+    tinjauan tidak dipakai karena membaca *namespace host* dan tidak melihat *socket pod* [F, kind 2026-10-22, Part 21 F27].
+    Biaya: ±35 menit klaster per sesi *ladder* (±US$1 pada ukuran dasar) [H]. *(Dikoreksi 2026-10-23, Part 21 §21.13 V17,
+    V18, V33: interval baca semula "tiap 5 s"; label F27 semula [P]; satu transien terukur 18,5–19,4 menit, jadi dua transien
+    37–39 menit, ±US$0,5 pada c ≈ US$0,75/jam, dan ±US$1 hanya bila B1 diulang; angka rencana di
+    Part 22.)*
   - **K vs *pool* DB dan *thread* bcrypt (v0.8.3; tinjauan v0.8.2 m-2) [F/B-konv].** *Auth* memakai *pool* koneksi 10 + 20
     (`auth-service/app/main.py`) dan `asyncio.to_thread` untuk bcrypt, yang memakai *executor* bawaan
     min(32, `os.cpu_count()` + 4) *thread* [F, dokumentasi Python]; `os.cpu_count()` di kontainer = vCPU *node*, jadi aturan
@@ -899,7 +905,7 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
 | Tahap | Jam *node* aktif | Dasar |
 |---|---|---|
 | Persiapan klaster dan cek gerbang 1 | ±5 | [P, BB: diukur pada pembuatan klaster pertama] |
-| *Ladder* (dua sesi) | ±10–16 | [H] satu *ladder* K1 ±20–24 menit (`experiment-results-openloop/calibration`); jumlah langkah BB sampai skrip *ladder* ditulis di gerbang 3 |
+| *Ladder* (dua sesi) | ±10–16 | [H] satu *ladder* K1 ±20–24 menit (`experiment-results-openloop/calibration`); jumlah langkah BB sampai skrip *ladder* ditulis di gerbang 3. *(Catatan 2026-10-23: jumlah langkah kini tertulis di Part 22 §22.7–22.8: perkiraan ±16,3 jam klaster termasuk persiapan hari pertama, batas lunak 24 jam, batas keras 32 jam; tabel ini tidak diubah.)* |
 | Pilot | ±10 (±20 bila diulang) | 19.3.6: 20 *run* + ±6 *run* cek *scale-down* |
 | Kampanye | ±70 (b = 10) sampai ±154 (b = 22) | 19.3.7: 20 *run* per b ≈ ±7 jam |
 | **Total** | **±95–200** | rentang kalender ±1–1,5 bulan [P]; *node pool* diturunkan ke 0 di antara tahap |
@@ -1505,7 +1511,7 @@ diuji adalah besarnya, terutama besar efek jenis sinyal yang tidak dapat ditebak
   (X1, X5); `analysis/cache/*.npz` (data mentah per permintaan; hitung ulang 2026-10-18); Thesis-2.3 BAB 3–4, Lampiran E
   dan H.
 - Part 15 (kontrafaktual); Part 17 (§17.3, §17.12, §17.16, §17.22, §17.23); tinjauan *red team*
-  [17-review-redteam-ringan-v0.md](17-review-redteam-ringan-v0.md) (termasuk Lampiran A.4 dan B.1).
+  `17-review-redteam-ringan-v0.md` (termasuk Lampiran A.4 dan B.1).
 - Kode: `backend/services/*/internal/middleware/admission_control.py` (`http_requests_shed_total`), `app/main.py` (urutan
   *middleware*); `infrastructure/kubernetes/load-testing/k6-openloop-pilot.yaml` (`rateStages`, bentuk beban K1).
 - Fraksi pemicu dan cadangan (19.3.1, dicek 2026-10-18): GKE *Best practices for cost optimization* (target "70% or 80%"
@@ -1513,7 +1519,7 @@ diuji adalah besarnya, terutama besar efek jenis sinyal yang tidak dapat ditebak
   cost-optimized Kubernetes applications on GKE* (target 70% = cadangan 30%; cadangan cukup untuk dua–tiga menit saat
   *spike*). SLO (19.3.3, dicek 2026-10-18): J. Nielsen, *Usability Engineering* (1993), dikutip di NN/g "Response Times:
   The 3 Important Limits"; Google SRE Book bab 4 *Service Level Objectives* ("Choosing Targets"). Ekor dan *scale-down*
-  (19.3.10): tinjauan *red team* Part 14 F4 ([14-review-redteam-v0.md](14-review-redteam-v0.md)). Statistik (19.3.7, 19.4.8, dicek
+  (19.3.10): tinjauan *red team* Part 14 F4 (`14-review-redteam-v0.md`). Statistik (19.3.7, 19.4.8, dicek
   2026-10-19): Bender & Lange (2001), *J Clin Epidemiol* 54:343–349; Berger (1982), *Technometrics* 24(4):295–300; ICH E9 (EMA, CPMP/ICH/363/96, §3.3.2 dan §5.5, teks asli dicek);
   Hollander & Wolfe, *Nonparametric Statistical Methods*; Browne (1995), *Stat Med* 14:1933–1940; Cohen (1988),
   *Statistical Power Analysis for the Behavioral Sciences*, ed. 2 (daya 0,8); Schenker & Gentleman (2001), *The American
@@ -1578,6 +1584,7 @@ dengan jalur *adapter* (bawaan KEDA `true`); *auth-db* tetap `emptyDir` (inventa
 diubah. **Diputuskan pemilik 2026-10-21 (F19 opsi A):** turunan `STABILIZE_WAIT` 90 s tidak cukup untuk jalur *adapter* (penyaring Ready + *relist* 1 menit; H2p gagal DQ3 di kind), jadi `STABILIZE_WAIT` 90 → 120 s dan *relist prometheus-adapter* 1 menit (bawaan *chart*) → 15 s (19.3.10). Angka kind hanya indikatif | gerbang 3 di kind |
 | 2026-10-21 | v0.8.2 | penyesuaian ke batas anggaran tetap (fakta pemilik 2026-10-21; angka di catatan privat): VM *runner* e2-micro dengan disk pd-standard (*free tier*; memori sama dengan VM *runner* K1); tabel biaya dengan *free tier* GKE dan e2-micro (±US$80–160, paling buruk ±US$260); cek kuota setelah akun dibuat (19.3.8, cek 20); b = min(max(10, b_perlu), b_max) dengan b_max dari kalender dan anggaran (19.3.7, P23, P24); syarat persetujuan *provisioning* dihapus (P2, P24, 19.6) | permintaan pemilik 2026-10-21 |
 | 2026-10-22 | v0.8.3 | tindak lanjut tinjauan independen atas v0.8.2 + gerbang 3 (19.14): λ_runtuh = min(buta, runtuh *goodput*, transien B1) dari K final, sensor setelah 6 × C_SLO; langkah transien B1/B2 dan antrean *accept* per *pod*; aturan "3 ulangan" dan putaran K / K final; syarat informativitas dari emulasi HPA (`k2_replay.py`); CPU₁(λp) diinterpolasi; keterulangan CPU per permintaan; g(N) masuk ringkasan; S dibaca bersama S_R; bacaan Hipotesis 2 berbasis besaran; urutan putusan Hipotesis 1; pola bacaan *auth* dan B2 N + 1 dari pilot; henti seketika, blok terputus diulang utuh, pergeseran B2 = penanda; DQ8 (versi) dan DQ9 (*image pull*); jendela dan pengecualian pemeliharaan GKE, `--hpa-profile`; `TRUNCATE sessions`; *thread* bcrypt dikunci 12; *bootstrap* VM dan urutan *pre-pull*; klaim pilot "bentuk sebaran" dihapus; peluang putusan ditulis | tinjauan independen 2026-10-22 (skor 6/10); keputusan pemilik 2026-10-22: opsi yang direkomendasikan untuk K-1, K-2, M-3, M-4/M-5 |
+| 2026-10-23 | v0.8.3 (koreksi angka) | verifikasi ulang angka kind (Part 21 §21.13): interval baca antrean *accept* (median 5,6–6,3 s, bukan "tiap 5 s") dan label F27 [P] → [F] di 19.3.3 dan 19.14; catatan biaya transien (dua transien 37–39 menit) di 19.3.3; catatan jam *ladder* di 19.3.8 yang merujuk rencana *ladder* GKE (Part 22). Tidak ada aturan yang berubah | permintaan pemilik: cek ulang hasil kind sebelum rencana *ladder* |
 
 ## 19.11 Tindak lanjut tinjauan *red team* atas v0.5 (2026-10-19)
 
@@ -1734,7 +1741,7 @@ bacaan besaran, M-4 dan M-5 aturan konservatif. **Status: kode selesai dan teruj
 
 | # | Perbaikan | Tempat di kode | Teks Part 19 (v0.8.3) |
 |---|---|---|---|
-| K-1 a | langkah transien B1/B2 λ0 → λp (`k2_runner.py transient`), antrean *accept* per *pod* dari `/proc/net/tcp*` dan `TcpExt` di *namespace* jaringan *pod* (node-exporter membaca *namespace host*, jadi usulan *collector* netstat tidak dipakai [P, diverifikasi di kind]) | `k2_runner.py`, `k2_analysis.py transient_rows` | 19.3.3 (langkah transien) |
+| K-1 a | langkah transien B1/B2 λ0 → λp (`k2_runner.py transient`), antrean *accept* per *pod* dari `/proc/net/tcp*` dan `TcpExt` di *namespace* jaringan *pod* (node-exporter membaca *namespace host*, jadi usulan *collector* netstat tidak dipakai [F, diverifikasi di kind 2026-10-22; label semula [P], dikoreksi 2026-10-23, Part 21 §21.13]) | `k2_runner.py`, `k2_analysis.py transient_rows` | 19.3.3 (langkah transien) |
 | K-1 b | λ_runtuh = min(laju buta, laju terendah > C_SLO dengan *goodput* < C_SLO, transien B1 gagal), hanya dari K final | `k2_analysis.py derive/calibrate` | 19.3.3 (λ_runtuh) |
 | K-1 d | B2 transien: fraksi buruk ≤ lantai (langkah tunak N *pod* pada λp) + δ_min, kalau tidak N + 1 | `calibrate`, `pilot_rules` | 19.3.3, 19.3.6 |
 | K-1 e | bacaan *auth spike* hanya bila B2 dan H3 *auth spike* pilot < 0,5; kalau tidak pola bacaan *auth* = *gradual* | `pilot-rules`, `inference(auth_pattern)` | 19.3.6, 19.4.1 |

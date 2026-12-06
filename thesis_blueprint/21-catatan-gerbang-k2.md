@@ -14,7 +14,7 @@
 
 | Gerbang | Status | Tanggal | Bukti / yang tersisa |
 |---|---|---|---|
-| 1 Lembar konstruk | TERBUKA | — | butuh *ladder* dan cek GKE (19.12.2 cek 6–20); bukti indikatif kind di 21.5 dan 21.7 |
+| 1 Lembar konstruk | TERBUKA | — | butuh *ladder* dan cek GKE (19.12.2 cek 6–20); bukti indikatif kind di 21.5 dan 21.7 (diverifikasi ulang 2026-10-23, 21.13); rencana *ladder* GKE **disetujui pemilik 2026-10-23** (Part 22 §22.12: Q1 = (B), batas 24 / 32 jam klaster, W = 25 boleh di dalam batas keras, cek 6, 17, 19 manual); mulai setelah akun/*billing*, cek kuota 20, dan `gcloud` CLI siap |
 | 2 Register parameter | TERBUKA | — | angka dari *ladder* GKE; entri versi baru di 21.3 menunggu dicatat di register |
 | 3 Pengembangan lokal (kind) | **C1–C8 terpenuhi (2026-10-22)** — lihat 21.0.1; status formal tetap TERBUKA sampai gerbang 1–2 lolos | 2026-10-21/22 | dicatat **lolos** setelah gerbang 1–2 lolos (19.12.3 B); bila versi GKE terpilih di gerbang 1 memakai minor selain 1.35, cek 1–6 diulang di kind |
 | 4 Pilot *cloud* + uji coba analisis | TERBUKA | — | akun GCP dibuat setelah gerbang 3 (19.6) |
@@ -181,7 +181,7 @@ disimpan), sehingga bukti nilainya adalah *manifest* dan dokumentasi KEDA.
 
 | Besaran | *Shipping* (W = 10) | *Auth* | Aturan |
 |---|---|---|---|
-| p95 bawaan pada laju rendah | 507–511 ms (2 req/s) | 15–19 ms | target *shipping* 0,5 × SLO = 500 ms (19.3.5) |
+| p95 bawaan pada laju rendah | 511 ms pada 2 req/s; 504–507 ms pada 10–20 req/s (dikoreksi 2026-10-23, 21.13 V2; sebelumnya "507–511 ms (2 req/s)") | 15–19 ms | target *shipping* 0,5 × SLO = 500 ms (19.3.5) |
 | C_SLO (1 *pod*, 500m) | 25 req/s | 80 req/s | p95 ≤ 1.000 ms, *error* ≤ 1% |
 | Plato *goodput* 500m / 1000m | 25,7 / 25,7 | 91,9 / 176,3 | — |
 | Rasio plato 1000m / 500m (cek c) | **1,00 → dibatasi slot** | **1,92 → dibatasi CPU** | ≥ 1,5 = dibatasi CPU (19.3.5 c) |
@@ -332,14 +332,14 @@ auth* baru `k2-local/auth-service:479b36bcfa76`; konfigurasi sesi = konfigurasi 
 | *Thread executor* (m-2) | `os.cpu_count()` 24 di kind, `ASYNC_EXECUTOR_THREADS` = 12 terpasang dan tercatat | berfungsi |
 | DQ8 versi awal = akhir (M-6) | v1.35.8 / v1.35.8 di kedua *run*; lolos | berfungsi |
 | DQ9 tanpa `Pulling` (m-4) | tidak ada *event* `Pulling` (*image* sudah dimuat ke *node*); lolos | berfungsi |
-| Transien B1 *auth* λ0 16 → λp 152, K = 80 (K-1 a) | fraksi buruk 0,983 (gagal 0,946, lambat 0,036, *shed* 0, `dropped_iterations` 0); *goodput* setelah 60 s 0,84 req/s ≪ C_SLO 80 → **gagal**, jadi pada aturan v0.8.3 152 menjadi batas (iii) λ_runtuh; antrean *accept* *pod* naik ke **810** koneksi (467 → 775 → ±760 selama tahan, kembali 0 setelah beban turun), `ListenOverflows` 0 (di bawah *backlog* 2048) | **K-1 terkonfirmasi dengan bukti langsung**: antrean tersembunyi berada di *backlog* TCP, di luar K |
+| Transien B1 *auth* λ0 16 → λp 152, K = 80 (K-1 a) | fraksi buruk 0,983 (gagal 0,946, lambat 0,036, *shed* 0, `dropped_iterations` 0); *goodput* setelah 60 s 0,84 req/s ≪ C_SLO 80 → **gagal**, jadi pada aturan v0.8.3 152 menjadi batas (iii) λ_runtuh; antrean *accept* *pod* naik ke **810** koneksi (mulai k6 t ±131 s: 92 → 269 → 467 → 691 → 754 dalam ±25 s, 750–810 dengan median 762 selama tahan, 0 lagi pada t ±645 s setelah beban turun; uraian dikoreksi 2026-10-23, 21.13 V15), `ListenOverflows` 0 (di bawah *backlog* 2048) | **K-1 terkonfirmasi dengan bukti langsung**: antrean tersembunyi berada di *backlog* TCP, di luar K |
 | Transien B2 *shipping* N = 2, λ0 5 → λp 47,5, K = 25 (K-1 d) | fraksi buruk 0,0165 (lambat 0,0156, *shed* 0,0009), *goodput* setelah 60 s 45,3 req/s, antrean *accept* maks 1 | berfungsi; lantai belum terukur di kind (tidak ada *ladder* N *pod*), tetapi fraksi buruk < δ_min 0,0169 sehingga lolos untuk lantai berapa pun ≥ 0; tidak ada antrean tersembunyi pada layanan yang dibatasi slot |
 
 **Fakta baru.**
 
 | # | Fakta | Jenis | Tindakan | Status |
 |---|---|---|---|---|
-| F27 | *node-exporter* (`hostNetwork: true`, `--path.procfs=/host/proc`) membaca tabel TCP *namespace* jaringan *node*: di kind ia melihat *listener node* (mis. 10249) tetapi tidak melihat *socket* LISTEN :8006 milik *pod shipping*, sedangkan di dalam *pod* *socket* itu ada [F, kind 2026-10-22]. Jadi *collector* netstat *node-exporter* yang diusulkan tinjauan K-1 a tidak dapat membuktikan antrean *pod* | konstruk pengukuran | antrean *accept* dan `TcpExt` dibaca per *pod* lewat `kubectl exec … cat /proc/net/tcp* /proc/net/netstat` tiap ±6–7 s, hanya di langkah transien (tidak di kampanye) | diterapkan |
+| F27 | *node-exporter* (`hostNetwork: true`, `--path.procfs=/host/proc`) membaca tabel TCP *namespace* jaringan *node*: di kind ia melihat *listener node* (mis. 10249) tetapi tidak melihat *socket* LISTEN :8006 milik *pod shipping*, sedangkan di dalam *pod* *socket* itu ada [F, kind 2026-10-22]. Jadi *collector* netstat *node-exporter* yang diusulkan tinjauan K-1 a tidak dapat membuktikan antrean *pod* | konstruk pengukuran | antrean *accept* dan `TcpExt` dibaca per *pod* lewat `kubectl exec … cat /proc/net/tcp* /proc/net/netstat` dengan jeda 5 s setelah setiap pembacaan (terukur median 5,6–6,3 s, maks 8,9 s; dikoreksi 2026-10-23, 21.13 V17), hanya di langkah transien (tidak di kampanye) | diterapkan |
 | F28 | Emulasi HPA `k2_replay.py` dengan deret satu *pod* terukur mereproduksi lintasan kind *shipping spike* 0–120 s setelah *onset*: H2p 1 → 2 → 3 berjarak 15 s, H3 langkah kedua 30–60 s kemudian (nyata: H2p +41/+56 s, H3 +53/+83 s). Dengan kurva *ladder* K = 48 saja urutannya terbalik (H2p 53 s, H3 43 s), karena CPU satu *pod* pada *run* (K = 25) ±2,8 × T_CPU, jauh di atas kurva *ladder* | validasi model | kurva harus dari K final (M-1 b) dan deret satu *pod* dari transien B1 | diterapkan |
 | F29 | Kode HPA `groupPods`: *pod* berfase *Pending* **diabaikan**, *pod* *Running* belum Ready tanpa metrik dihitung 0 saat *scale-up*; di kind H2p tetap naik 2 → 3 dengan *pod* baru belum Ready karena rasio *pod* lama ±2,8 [F, kode `replica_calculator.go` dan data kind] | konstruk | dimodelkan di `k2_replay.py` (*pod Pending* ±2 s) | diterapkan |
 | F30 | Analisis ulang data gerbang 3 dengan kode v0.8.3 (m-11): `calibrate` menolak menghitung λ_runtuh dan r karena K tidak konvergen (*ladder* K = 48 / 22, aturan memberi K = 25 / 80; putaran berikutnya diperlukan), sesuai F21; laporan dibuat dengan r = 1,9 dari konfigurasi sesi kind; tabel memuat S_R, arah S, dan kovariat baru | analisis | `experiment-results-k2-kind/analysis/` diperbarui (tidak di-*commit*) | selesai |
@@ -349,3 +349,125 @@ auth* baru `k2-local/auth-service:479b36bcfa76`; konfigurasi sesi = konfigurasi 
 profil HPA di GKE (m-5), kapasitas VM e2-micro (m-3, hari pertama gerbang 4), `os.cpu_count()` di *pod* GKE (m-2,
 gerbang 1), keterulangan CPU per permintaan antar-sesi (K-2 c, *ladder*), dan langkah transien di GKE (K-1 a). Tinjauan
 ini bukan gerbang 6.
+
+## 21.13 Verifikasi ulang angka kind sebelum rencana *ladder* GKE (2026-10-23)
+
+Tujuan: memastikan angka dan temuan kind yang menjadi dasar rencana *ladder* GKE
+(Part 22) benar, sebelum rencana itu diajukan. **Semua angka indikatif, bukan data tesis.**
+Tidak ada aturan desain yang diubah di bagian ini; akibat desain diajukan sebagai pertanyaan ke pemilik (21.13.7).
+
+**Cara.** Data mentah tidak diubah. `ladders/` dan `k2-config.json` gerbang 3 serta `v083/transients/` disalin ke
+*scratchpad* sesi, lalu `k2_analysis.py ladder` dan `calibrate` dijalankan pada salinan
+(`PYTHONUTF8=1 tools/python312/python.exe`); `calibration.json` hasilnya **identik** dengan versi tersimpan. Transien
+dihitung dengan `k2_analysis.transient_rows` dan `k2_raw.window_outcome`; angka tinjauan *red team* dengan
+`k2_analysis.run_outcomes` yang dipanggil langsung pada `runs/` (tanpa menulis *cache*) ditambah ekstraksi deret
+`prom_*.json`, `hpa-timeline.jsonl`, dan `pod-timeline.jsonl`; F28 dengan `k2_replay.replay`/`simulate`; b dengan
+`k2_sim.py power`. Skrip verifikasi ada di *scratchpad* sesi, bukan di repositori. Status: **terverifikasi** (nilai sama
+dalam pembulatan), **berbeda** (nilai yang benar ditulis), **tidak dapat diverifikasi**.
+
+### 21.13.1 *Ladder* kind (21.7)
+
+| # | Klaim | Hitung ulang 2026-10-23 | Status |
+|---|---|---|---|
+| V1 | C_SLO *shipping* 25, *auth* 80 req/s (1 *pod*, 500m) | 25 dan 80; aturan semua-ulangan v0.8.3 (`c_slo_rule`) memberi angka yang sama karena tiap laju 1 ulangan. **Catatan:** langkah *auth* 30 req/s (K = 22) gagal 27 dari 2.700 permintaan, semuanya 503 = tepat 1,000%, jadi lolos hanya karena kriteria "≤ 1%"; satu kegagalan lagi akan menghentikan jalan aturan di 20 req/s (21.13.7 Q1) | terverifikasi |
+| V2 | p95 bawaan *shipping* "507–511 ms (2 req/s)" | 511 ms pada 2 req/s; 504–507 ms pada 10–20 req/s (500m dan 1000m) | **berbeda** (uraian; dikoreksi di 21.7) |
+| V3 | p95 bawaan *auth* 15–19 ms | 15–19 ms pada 2–20 req/s | terverifikasi |
+| V4 | Plato 500m / 1000m: *shipping* 25,7 / 25,7; *auth* 91,9 / 176,3; rasio 1,00 / 1,92 | 25,67 / 25,66 (rasio 0,9996); 91,92 / 176,27 (rasio 1,918) | terverifikasi |
+| V5 | CPU pada C: 115m / 392m | 115m / 392m | terverifikasi |
+| V6 | λ_runtuh *shipping* > 60 (tidak tercapai) | tidak ada langkah buta atau runtuh *goodput* sampai 60 req/s (2,4 × C); menurut aturan v0.8.3 sensor ini **tidak sah** karena *grid* < 6 × C_SLO (m-6) | terverifikasi |
+| V7 | *Auth*: runtuh *goodput* 150 (99% gagal), buta 200; penghitung, *scrape*, dan *probe* masih bekerja pada 150 | 150 req/s: *goodput* 1,08 req/s, 99,28% gagal; 200 req/s: penghitung 151,5 dari 200 req/s (buta). **Catatan:** `prom_up_services.json` *ladder* gerbang 3 kosong karena diekspor sebelum perbaikan F17, sehingga `ladder_steps` hanya menilai penghitung dan *probe*; dari `prom_up_all.json` (`job="auth-service"`) `up` = 1 pada 150 dan 0 pada 200, jadi klaim F13 tetap benar. *Runner* sekarang mengekspor `up_services` dengan benar (2 deret di transien v0.8.3) | terverifikasi |
+| V8 | K aturan 25 / 80 dari *ladder* K = 48 / 22; `calibrate` menolak (F30) | `K_status`: 1 putaran, "putaran berikutnya diperlukan dengan K = 25 / 80"; λ_runtuh dan r tidak dihitung | terverifikasi |
+| V9 | r = 1,9 (aturan lama), δ_min 0,017, L\* 20 / 64, T_CPU 89m / 322m, λ0 5 / 16, λp 47,5 / 152 | sama; δ_min(1,9) = 0,0169 | terverifikasi |
+| V10 | Syarat informativitas statis 3 vs 2 kedua layanan | CPU₁(λp) diinterpolasi pada kurva *ladder*: *shipping* 136m / 89m = 1,53 → 2; *auth* 448m / 322m = 1,39 → 2; laju ⌈1,9 / 0,8⌉ = 3 | terverifikasi |
+| V11 | b_perlu pada r = 1,9 = 19 (Part 19 §19.3.3) | `k2_sim.py power --r 1.9`: δ_min 0,017, daya pada b = 10 0,49, b_perlu 19 (daya 0,81) | terverifikasi |
+
+### 21.13.2 Transien v0.8.3 (21.12)
+
+| # | Klaim | Hitung ulang | Status |
+|---|---|---|---|
+| V12 | B1 *auth* λp 152, K = 80: fraksi buruk 0,983 (gagal 0,946, lambat 0,036, *shed* 0, `dropped_iterations` 0) | 0,9827 (gagal 0,9464, lambat 0,0363, *shed* 0, *dropped* 0; 59.454 permintaan) | terverifikasi |
+| V13 | *Goodput* setelah 60 s 0,84 req/s ≪ C_SLO 80 → gagal | 0,843 req/s (k6 t 190–540 s); respons ≤ 1 s = 0 sejak t 150 s sampai beban turun | terverifikasi |
+| V14 | Antrean *accept* maks 810; `ListenOverflows` 0 (di bawah *backlog* 2048) | maks 810; `ListenOverflows` dan `ListenDrops` 0 → 0 | terverifikasi |
+| V15 | Lintasan antrean "467 → 775 → ±760 selama tahan, kembali 0 setelah beban turun" | mulai naik k6 t ±131 s: 92 → 269 → 467 → 691 → 754 dalam ±25 s; selama tahan (t 160–540 s) 750–810, median 762; turun sejak t ±575 s dan 0 pada t ±645 s | **berbeda** (uraian; dikoreksi di 21.12) |
+| V16 | B2 *shipping* N = 2, λp 47,5, K = 25: fraksi buruk 0,0165 (lambat 0,0156, *shed* 0,0009), *goodput* setelah 60 s 45,3, antrean maks 1, < δ_min 0,0169 | 0,01647 (lambat 0,01556, *shed* 0,00092), 45,31 req/s, antrean maks 1, `ListenOverflows` 0 | terverifikasi |
+| V17 | Antrean dibaca "tiap 5 s" (Part 19 §19.3.3) / "tiap ±6–7 s" (F27) | jeda 5 s **setelah** setiap pembacaan `kubectl exec`; terukur median 5,6–6,3 s, p90 7,1–7,4 s, maks 8,9 s | **berbeda kecil** (dikoreksi di Part 19 §19.3.3 dan F27) |
+| V18 | Biaya langkah transien "±35 menit klaster per sesi *ladder* (±US$1)" (Part 19 §19.3.3) | satu transien 1.112–1.161 s (18,5–19,4 menit) [F, `metadata.json` `timings`]; dua transien 37–39 menit, ±US$0,5 pada c ≈ US$0,75/jam; ±US$1 hanya bila B1 diulang | **berbeda kecil** (catatan di Part 19; angka rencana di Part 22) |
+
+### 21.13.3 Angka tinjauan *red team* (K-1, K-2, M-1, M-2; tinjauan Lampiran A.5)
+
+| # | Klaim tinjauan | Hitung ulang | Status |
+|---|---|---|---|
+| V19 | B2 *auth spike* (`kind1-b02-p3-auth-b2-spike`), k6 t 130–540 s: 46.688 *timeout*, 15.632 OK | {0: 46.688; 200: 15.632} | terverifikasi |
+| V20 | *In-flight* per *pod* 19–30, tidak pernah lewat 30 (= *pool* DB 10 + 20) | selama runtuh (t 150–480 s) 18–30 dan 19–30 per *pod*; 31–32 hanya saat pulih (t 500–530 s). *Pool* 10 + 20 ada di `auth-service/app/main.py:70` (tinjauan menulis :64, sebelum perubahan m-2) | terverifikasi (dengan catatan) |
+| V21 | *Shed* 0 | 503 di k6 = 0; penghitung *shed* server mencatat ≤ 0,23 req/s pada satu *pod* di t 240–260 s (±14 penolakan yang tidak sampai ke klien, karena klien sudah *timeout*) [H] | terverifikasi (dengan catatan) |
+| V22 | 0 respons baik di t 150–480 s, 2.147 di t 510–540 s; pulih sendiri ±6 menit | per jendela 30 s: 0 di t 150–510 s, 2.147 di t 510–540 s | terverifikasi |
+| V23 | B1 *auth spike*: 61.696 *timeout* vs 624 OK; server `/auth/me` 2xx 106,1, *login* 2xx 11,4, *login* 4xx 34,5 req/s; CPU 499m; *shed* 0 | sama (t 200–540 s); CPU median dan maks 499m (rata-rata 465m) | terverifikasi |
+| V24 | H3 *auth spike*: 52.611 OK vs 9.708 *timeout* | sama | terverifikasi |
+| V25 | Fraksi buruk *auth spike* kind: B1 0,99; B2 0,95; K1 0,996; H2p 0,198; H3 0,189 | 0,9919; 0,9452; 0,9958; 0,1984 (*run* ulang a2); 0,1887 | terverifikasi |
+| V26 | *Shipping spike*: H2p 6 *pod* / 2.005 replika-detik; H3 3 / 1.130; K1 3 / 1.150; fraksi buruk 0,076 / 0,090 / 0,077; S = −0,0136 | sama (0,0761 / 0,0897 / 0,0767) | terverifikasi |
+| V27 | *Shipping gradual*: H2p 4 / 900; H3 3 / 760; S = −0,024 | sama (0,0000 − 0,0240) | terverifikasi |
+| V28 | CPU per permintaan k6 t 400–540 s: K1 5,73; H3 7,61; H2p 8,89 ms; *ladder* 4,6 ms → 1,25–1,9 × | 5,73; 7,60; 8,87 ms (selisih pembulatan cara penjumlahan); 4,6 ms; 1,25–1,93 × | terverifikasi |
+| V29 | Bacaan H2p 156m pada 3 *pod* di t 251 s (1,75 × T_CPU) memicu 3 → 4 → 6 | 156m pada t 251 s; `desired` 4 pada t 251 s, 6 pada t 266 s | terverifikasi |
+| V30 | Lintasan HPA *shipping spike*: H2p 161/176/251/266 s; H3 173/203 s; K1 162/192 s | sama | terverifikasi |
+| V31 | M-1: CPU₁(λp) dari langkah terdekat 141m = 1,58 × T_CPU; *pod* tunggal H2p 249m = 2,8 × T_CPU | 141m; maks deret H2p *pod* tunggal t 120–200 s 250m = 2,81 × T_CPU | terverifikasi |
+| V32 | M-2: *pod* baru masuk deret kedatangan +4 … +31 s setelah Ready (nilai > 0 +20 … +46 s); deret H2p +64 … +78 s | 28 *pod* baru di 14 *run*: kedatangan +4,3 … +30,9 s, nilai > 0 +19,8 … +45,9 s; H2p +64,3 … +78,4 s | terverifikasi |
+
+### 21.13.4 Klaim F27 dan F28
+
+| # | Klaim | Hasil | Status |
+|---|---|---|---|
+| V33 | **F27:** *node-exporter* (`hostNetwork: true`) tidak melihat *socket* LISTEN :8006 *pod shipping*, sedangkan di dalam *pod* *socket* itu ada; ia melihat *listener node* (mis. 10249) | Data *run* tidak menyimpan cek ini dan klaster sudah dihapus. Bukti ada di keluaran sesi 2026-10-22 yang menjalankan skrip `netns-check.sh` (transkrip sesi gerbang 3, dibaca 2026-10-23): *pod* `shipping-rate-service-85c6b74589-kd9dn` di `k2-worker2`, *node-exporter* `hostNetwork=true`; baris LISTEN :8006 (heksa `1F46`) di `/host/proc/net/tcp*` *node-exporter* = 0, di `/proc/net/tcp*` *node-exporter* = 0, di dalam *pod* = 1; tabel *node-exporter* memuat `0100007F:2809` = 127.0.0.1:10249. Percobaan pertama memakai heksa yang salah (`1F76`) dan memberi 0 di semua tempat; hanya percobaan dengan heksa benar yang dipakai. Mekanismenya sesuai: `/proc/net` mengikuti *namespace* jaringan proses yang membaca, dan *pod* dengan `hostNetwork` berada di *namespace* jaringan *node* | terverifikasi [F, keluaran sesi kind 2026-10-22; tidak ada di data tersimpan] |
+| V34 | **F28:** emulasi `k2_replay.py` dengan deret satu *pod* terukur mereproduksi H2p 1 → 2 → 3 berjarak 15 s dan langkah kedua H3 30–60 s kemudian; dengan kurva *ladder* K = 48 saja urutannya terbalik (H2p 53 s, H3 43 s) | Masukan: kurva *ladder* `ship_n1_20261021T164100`, T_CPU 0,089, L\* 20, λ0 5, λp 47,5, *pod* siap 17,0 s (median 9 *pod* baru, semuanya 17 s), deret satu *pod* `k2_cpu_ready` dari *run* H2p dan `k2_arrived` dari *run* H3, 400 kombinasi fase, *seed* 20261022. Kurva saja: median *scale-up* pertama H2p 53,5 s, H3 44 s (urutan terbalik). Deret terukur: selang langkah 1 → 2 H2p 15 s (p10–p90 15–15 s), H3 30 s (p10–p90 30–60 s); median langkah pertama H2p 51 s, H3 55 s (nyata 41 s dan 53 s). **Catatan:** dengan deret terukur, 65% kombinasi fase berbeda **tepat** 15 s (selisih per kombinasi: 15 s 259×, 30 s 9×, 45 s 124×, 60 s 1×, 75 s 7×), jadi putusan "informatif" (≥ 15 s pada ≥ 50% fase) berada tepat di ambang DEC; dengan "> 15 s" fraksinya 0,35 (21.13.7 Q2) | terverifikasi (dengan catatan) |
+
+Angka lain yang dicek sambil lalu: F12 CPU per permintaan *auth* kind 392m / 80 req/s = 4,9 ms dan CPU pada 2 req/s 8m
+(terverifikasi); F14 CPU *shipping* saat kelebihan beban 128–169m di *ladder* dan 166–188m di cek 1 (berjalan bersamaan
+dengan *auth*), jadi "130–190m" adalah gabungan dua sumber (terverifikasi); F21 B2 *auth spike* 0,945 dan 74% gagal,
+B2 *auth gradual* 0,000 (terverifikasi).
+
+### 21.13.5 Label temuan yang menjadi dasar *ladder* GKE
+
+| Butir | Label tercatat | Hasil cek | Tindakan 2026-10-23 |
+|---|---|---|---|
+| Antrean *accept* dibaca per *pod* karena *node-exporter* membaca *namespace host* (F27; Part 19 §19.3.3 dan §19.14 K-1 a) | [P; dicek di kind] | sudah fakta terverifikasi (V33) | label diganti **[F, kind 2026-10-22]** dengan catatan bertanggal di Part 19 |
+| Langkah *ladder* 2 menit, jeda 30 s, 30 s pertama dibuang, *settle* 90 s (21.7; `k2_runner.py ladder` bawaan) | tidak berlabel | nilai K1: `experiment-results-openloop/calibration/*/metadata.json` (`ladder_step` 2m, `ladder_gap` 30s), `scripts/pilot_openloop.py:87` (`LADDER_SKIP = 30.0`), *log ladder* K1 "Waiting 90s for metrics to baseline" [F] | **B-konv (kontinuitas *ladder* K1)**, dicatat di register Part 22 §22.6 |
+| K putaran pertama | tidak tertulis (kind memakai nilai K1 22 / 48) | BB | pertanyaan pemilik Q1 (21.13.7; Part 22) |
+| Resolusi penyempitan *grid* kelebihan beban (19.3.5 d "dipersempit") | tidak tertulis | BB | usulan B-rumus di Part 22 §22.6 (≤ 0,1 × C_SLO; satu satuan pembulatan r = 0,125 × C) |
+| Toleransi `CARRIER_DELAY_SCALE` (p95 = 500 ms) | tidak tertulis | BB | usulan B-rumus di Part 22 §22.6 |
+| Zona us-central1 (`gke.env` "GERBANG 1") | BB | aturan belum ada | usulan DEC di Part 22 §22.6 |
+| `pod_ready_s` dan `replay_samples` 400 (masukan emulasi HPA) | tidak berlabel | `pod_ready_s` diukur [B-rumus]; 400 sampel memberi galat baku ≤ 0,025 pada fraksi 0,5 [H] | dicatat di Part 22 §22.6 |
+| `--hpa-profile` (m-5), jendela pemeliharaan dan pengecualian `no_upgrades` (M-6) | [F, dicek 2026-10-22] | dicek ulang di referensi `gcloud` 2026-10-23: `clusters create` (GA) memuat `--hpa-profile` (`none`, `performance`), `--maintenance-window-start/-end/-recurrence` (RRULE; FREQ di bawah harian tidak didukung), `--release-channel None`; `--enable-autorepair` aktif bawaan untuk `UBUNTU_CONTAINERD`; `clusters update --add-maintenance-exclusion-scope` = `no_upgrades` (bawaan), `no_minor_upgrades`, `no_minor_or_node_upgrades` [F] | tetap |
+| F12 (CPU *auth* kind ≪ AKS), daftar DaemonSet DQ4 GKE, `os.cpu_count()` di *pod* GKE | [BD] | tetap [BD]; dijadwalkan di hari pertama klaster (Part 22 §22.3) dan *grid* eksplorasi *auth* (Part 22 §22.7) | tetap |
+| λ_runtuh, aturan C_SLO semua-ulangan, K final, transien, g(N), keterulangan CPU, sensor 6 × C (19.3.3 v0.8.3) | B-rumus / DEC | sesuai teks dan kode `calibrate` | tetap |
+| Jam *ladder* "±10–16 jam; jumlah langkah BB" (Part 19 §19.3.8) | [H; BB] | jumlah langkah kini tertulis | dihitung di Part 22 §22.8; catatan bertanggal di Part 19 |
+
+### 21.13.6 Koreksi yang dilakukan (2026-10-23)
+
+Part 21: 21.7 baris p95 *shipping* (V2); 21.12 lintasan antrean (V15); F27 interval baca (V17). Part 19: §19.3.3 interval
+baca antrean dan label F27 (V17, 21.13.5); §19.3.3 catatan biaya transien (V18); §19.14 K-1 a label; §19.3.8 catatan jam
+*ladder* (rujukan ke Part 22). Semua dengan catatan "(dikoreksi 2026-10-23, Part 21 §21.13)". Tidak ada aturan, hipotesis,
+keluaran, atau konfigurasi perlakuan yang berubah.
+
+### 21.13.7 Akibat desain untuk pemilik (pertanyaan, bukan perubahan)
+
+- **Q1. K pada putaran pertama *ladder* GKE belum tertulis.** Di kind K putaran 1 = nilai K1 (22 / 48). Pada K = 22,
+  *auth* sudah membuang tepat 1,000% di 30 req/s (V1) walau C = 80, sehingga aturan C_SLO "semua laju di bawahnya lolos"
+  hampir berhenti di 20; K putaran 2 lalu menjadi 20 dan jalan aturan bisa turun terus. Opsi: (A) nilai K1 seperti kind;
+  (B) putaran 1 tanpa batas *in-flight* (`--max-inflight 0` = *admission control* mati; urutan "ukur C → tetapkan K" di
+  19.3.3), K dipakai mulai putaran 2; (C) K dari angka kind (80 / 25). Rekomendasi: **(B)**, karena K = C × SLO diturunkan
+  dari C, sehingga C putaran 1 sebaiknya tidak dipotong K yang belum diketahui; risikonya kecil karena di dekat C
+  *in-flight* rata-rata = C × T̄ ≪ C × SLO, dan kriteria terima K (tanpa *shedding* ≤ C_SLO) tetap diuji pada K final.
+  Rincian di Part 22 §22.6. **Diputuskan pemilik 2026-10-23: (B)** (Part 22 §22.12).
+- **Q2. Putusan informativitas di kind berada tepat di ambang 15 s** (V34). Tidak ada usulan perubahan: ambang DEC
+  2026-10-22 tetap, dan sebaran detik selisih dilaporkan bersama putusan di GKE.
+- **Q3. Akibat aturan λ_runtuh v0.8.3 bila GKE mirip kind [H, indikatif].** *Auth*: min(buta 200, runtuh *goodput* 150,
+  transien 152) = 150 → 0,8 × 150 / 80 = 1,5; bila *shipping* tidak lebih rendah, r = 1,5 (r / f = 1,875, tidak di dalam
+  ±5% bilangan bulat). `k2_sim.py power --r 1.5`: δ_min 0,012, daya pada b = 10 0,28, **b_perlu 36** (vs 19 pada r = 1,9).
+  Jadi b kemungkinan dibatasi b_max anggaran/kalender, dan efek terkecil yang terdeteksi dibekukan di muka (19.3.7). Tidak
+  ada perubahan aturan; angka ini hanya masukan perencanaan anggaran (catatan privat pemilik).
+- **Celah perkakas yang ditemukan (implementasi, bukan desain)** — dicatat di Part 22 §22.5: `calibrate` mengelompokkan
+  semua *ladder* N = 1 / 500m dalam satu DIR menjadi putaran K menurut (K, W), jadi *ladder* penyetelan skala, W = 25, dan
+  1,5 × K harus di DIR terpisah; `--max-inflight` dan `--slots` wajib diberikan karena nilai konfigurasi GKE masih `null`;
+  cek 6, 17, dan 19 belum punya skrip GKE (perintah manual di Part 22); DQ8 tidak dijalankan untuk *ladder* (versi awal
+  dan akhir dibandingkan manual); `k2_runner.py ladder` tidak menghapus *Deployment* layanan lain, sehingga *ladder* kind
+  berjalan dengan *pod* layanan lain yang menganggur di `sut` (terlihat di `prom_up_all.json`; CPU-nya kecil, tetapi di
+  kampanye hanya satu layanan di `sut`, F8) — di GKE dihapus manual sebelum setiap *ladder*.
