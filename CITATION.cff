@@ -1,14 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this experiment, its data or its code, please cite it as below."
-title: "Kubernetes autoscaling: HPA vs KEDA, CPU vs request rate"
+title: "Kubernetes autoscaling experiments: load shedding and HPA scaling signals; HPA vs KEDA, CPU vs request rate"
 abstract: >-
-  A controlled experiment on Azure Kubernetes Service that separates the effect of the scaling metric
-  (CPU vs request rate) from that of the autoscaler (the Kubernetes Horizontal Pod Autoscaler vs KEDA):
-  180 open-loop load-test runs (2 services x 6 configurations x 3 load patterns x 5 repetitions) with
-  per-request data, the code and manifests that produced them, the pre-registered analysis with its later
-  dated changes, the scripts that produce the thesis results chapter, and the research log of the
-  undergraduate thesis "Analisis Pengaruh Jenis Metrik Penskalaan dan Mekanisme Autoscaler (HPA vs KEDA)
-  terhadap Responsivitas dan Efisiensi Resource Aplikasi Microservices pada Kubernetes".
+  Two controlled experiments for the undergraduate thesis "Analisis Pengaruh Load Shedding dan Jenis Sinyal
+  Penskalaan terhadap Responsivitas Horizontal Pod Autoscaler saat Beban Lonjakan pada Layanan Microservices
+  di Kubernetes". The confirmatory experiment ("topik A", new in version 2.0.0) ran on Amazon EKS: 101
+  open-loop spike runs in 19 randomized blocks that test whether load shedding and the kind of scaling
+  signal (CPU or an application-counted request rate) decide if the Horizontal Pod Autoscaler can react when
+  load exceeds the capacity of one pod, analysed exactly as pre-registered (git tag topik-a-prereg-v0.7).
+  The preliminary study ("K1", versions 1.0.0 and 1.1.0) ran on Azure Kubernetes Service and separates the
+  effect of the scaling metric (CPU vs request rate) from that of the autoscaler (HPA vs KEDA): 180
+  open-loop runs (2 services x 6 configurations x 3 load patterns x 5 repetitions). Both come with
+  per-request data, the code and manifests that produced them, the pre-registered analyses with their dated
+  changes, the scripts that produce the results reported in the thesis, and the research log.
 type: software
 authors:
   - family-names: Wijaya
@@ -21,18 +25,20 @@ identifiers:
     description: "All versions (Zenodo concept DOI)"
   - type: doi
     value: 10.5281/zenodo.23304398
-    description: "Version 1.1.0, the snapshot cited by the thesis"
+    description: "Version 1.1.0, the K1 snapshot cited by the thesis"
   - type: doi
     value: 10.5281/zenodo.23263355
     description: "Version 1.0.0"
-repository-code: "https://github.com/Ignatius-Kevin-Wijaya/k8s-autoscaling-hpa-vs-keda"
+repository-code: "https://github.com/Ignatius-Kevin-Wijaya/k8s-autoscaling-experiments"
 keywords:
   - kubernetes
   - autoscaling
   - horizontal pod autoscaler
   - keda
+  - load shedding
   - prometheus
   - load testing
   - azure kubernetes service
-version: "1.1.0"
-date-released: "2026-10-11"
+  - amazon eks
+version: "2.0.0"
+date-released: "2026-12-07"
