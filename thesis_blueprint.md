@@ -32,7 +32,8 @@
 - **After the data.** On 2026-11-28 the supervisor asked to drop the descriptive RQ3 of the pre-registration as a
   research question. RQ4 became RQ3 in the thesis, and no test changed (deviation 17 in `DEVIASI.md`).
 - **Releases.** K1 is archived on Zenodo as v1.1.0 (DOI 10.5281/zenodo.23304398), which the thesis cites for K1. Topik
-  A is to be released as v2.0.0 under the same concept DOI 10.5281/zenodo.23263354 (Part 24 §24.26).
+  A is archived as v2.0.0 (DOI 10.5281/zenodo.24915418, released 2026-12-07) under the same concept DOI
+  10.5281/zenodo.23263354 (Part 24 §24.26).
 
 ---
 

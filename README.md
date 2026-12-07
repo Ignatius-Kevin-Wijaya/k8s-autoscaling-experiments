@@ -23,7 +23,7 @@ of the thesis proposal. In its pilot, an HPA on request rate never scaled, and t
 | Runs | 101: 9 configurations in 19 randomized blocks, one spike pattern | 180: 2 services × 6 configurations × 3 load patterns × 5 repetitions |
 | Data | [`experiment-results-topik-a/`](experiment-results-topik-a/README.md) | [`experiment-results-openloop/`](experiment-results-openloop/) |
 | Design and log | [Part 23](thesis_blueprint/23-topik-a-shedding-sinyal-v0.md) (frozen, git tag `topik-a-prereg-v0.7`), [Part 24](thesis_blueprint/24-catatan-gerbang-topik-a.md) | [Part 08](thesis_blueprint/08-open-loop-study.md), [Part 12](thesis_blueprint/12-deviation-and-analysis-plan.md) |
-| Release | version 2.0.0 (planned) | versions 1.0.0 and 1.1.0 (cited by the thesis) |
+| Release | version 2.0.0 ([DOI](https://doi.org/10.5281/zenodo.24915418)) | versions 1.0.0 and 1.1.0 (cited by the thesis) |
 
 ## Topik A: load shedding and HPA scaling signals (Amazon EKS)
 
@@ -272,9 +272,10 @@ The experiment needs a Kubernetes cluster with KEDA, prometheus-adapter and Prom
 
 ## Cite
 
-Topik A (data, analysis and the scripts behind the results chapter of the thesis) is not archived with a DOI yet. It will
-be released on Zenodo as version 2.0.0, under the concept DOI below. Until then, cite this repository together with the
-commit you used.
+Topik A (data, analysis and the scripts behind the results chapter of the thesis) is archived as version 2.0.0:
+
+> Wijaya, I. K. (2026). *Kubernetes autoscaling experiments: load shedding and HPA scaling signals; HPA vs KEDA, CPU vs
+> request rate* (Version 2.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24915418
 
 For K1 the thesis cites version 1.1.0, the first release that holds the scripts and outputs behind the K1 results:
 
